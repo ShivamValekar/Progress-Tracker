@@ -813,9 +813,6 @@
     }
     .empty-state .icon { font-size: 2.8rem; display: block; margin-bottom: 14px; }
 
-    /* ── Confetti canvas ── */
-    .confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 998; }
-
     /* ── Non-blocking mid-task corner toast ── */
     .cel-toast {
       position: fixed;
@@ -1191,7 +1188,6 @@
   </style>
 </head>
 <body>
-<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
 
 <!-- Motivational messages (positioned by JS) -->
 <div class="motiv-msg" id="motivMsg"  style="right:28px;text-align:right;"></div>
@@ -2143,7 +2139,6 @@
     // Trigger show transition
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
 
-    launchConfetti(50);
 
     // Auto-dismiss after 3.8 s
     celToastTimer = setTimeout(() => {
@@ -2179,7 +2174,6 @@
     `;
     dom.dismissBtn.textContent = '🎉 Nailed it!';
     dom.celebration.classList.add('active');
-    launchConfetti(200);
   }
 
   function dismissCelebration() {
@@ -2189,52 +2183,7 @@
     if (e.target === dom.celebration) dismissCelebration();
   }
 
-  /* ═══════════════════════════════════════════
-     CONFETTI
-  ═══════════════════════════════════════════ */
-  const confCanvas = document.getElementById('confettiCanvas');
-  const confCtx    = confCanvas.getContext('2d');
-  let pieces = [], confRaf;
-
-  function launchConfetti(count) {
-    // Confetti always fires — it's a direct reward for completing a task
-    confCanvas.width  = window.innerWidth;
-    confCanvas.height = window.innerHeight;
-    const colors = ['#00c9a7','#3d8ef8','#7c4dff','#00d68f','#ffb800','#f0509e','#ff6b4a','#b060ff'];
-    for (let i = 0; i < count; i++) {
-      pieces.push({
-        x: Math.random() * confCanvas.width,
-        y: -10 - Math.random() * 220,
-        w: 7 + Math.random() * 9, h: 4 + Math.random() * 5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.19,
-        vx: (Math.random() - 0.5) * 4.5,
-        vy: 2 + Math.random() * 4, alpha: 1,
-      });
-    }
-    if (confRaf) cancelAnimationFrame(confRaf);
-    confTick();
-  }
-  function confTick() {
-    if (document.hidden) { confRaf = null; return; } // pause when tab hidden
-    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
-    pieces = pieces.filter(p => p.alpha > 0.04);
-    pieces.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.angle += p.spin;
-      if (p.y > confCanvas.height * 0.7) p.alpha -= 0.021;
-      confCtx.save();
-      confCtx.globalAlpha = p.alpha;
-      confCtx.translate(p.x, p.y); confCtx.rotate(p.angle);
-      confCtx.fillStyle = p.color;
-      confCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-      confCtx.restore();
-    });
-    if (pieces.length) confRaf = requestAnimationFrame(confTick);
-    else confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
-  }
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ═══════════════════════════════════════════
      MOTIVATIONAL SIDEBAR MESSAGES
@@ -2556,11 +2505,7 @@
   let _resizeTimer = null;
   window.addEventListener('resize', () => {
     if (_resizeTimer) clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(() => {
-      confCanvas.width  = window.innerWidth;
-      confCanvas.height = window.innerHeight;
-      _resizeTimer = null;
-    }, 150);
+    _resizeTimer = setTimeout(() => { _resizeTimer = null; }, 150);
   });
 
 
@@ -2574,18 +2519,11 @@
         cancelAnimationFrame(swRaf);
         swRaf = null;
       }
-      // Pause confetti if running
-      if (confRaf) {
-        cancelAnimationFrame(confRaf);
-        confRaf = null;
-      }
     } else {
       hasBeenVisible = true;
       document.body.classList.remove('page-hidden');
       // Resume stopwatch display
       if (swRunning && !swRaf) swTick();
-      // Resume confetti if pieces still in flight
-      if (pieces.length && !confRaf) confTick();
     }
   });
   // Safety: never start hidden — remove class immediately if page loaded visible
