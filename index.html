@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Progress Tracker ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:   #00c9a7;
+      --blue:   #3d8ef8;
+      --purple: #7c4dff;
+      --pink:   #f0509e;
+      --green:  #00d68f;
+      --gold:   #ffb800;
+      --coral:  #ff6b4a;
+      --violet: #b060ff;
+      --text-dark:  #1a2235;
+      --text-mid:   #48556a;
+      --text-light: #8a97ae;
+      --bg:   #eef2ff;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Ctext x='18' y='36' font-size='22' fill='%237c4dff' opacity='0.13' transform='rotate(-15,18,36)'%3E★%3C/text%3E%3Ccircle cx='90' cy='22' r='12' fill='none' stroke='%2300c9a7' stroke-width='2.5' opacity='0.12'/%3E%3Cpath d='M83 22 l5 6 l9-10' fill='none' stroke='%2300c9a7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.12'/%3E%3Cpath d='M158 8 l-7 14 h6 l-5 14' fill='none' stroke='%23ffb800' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.13'/%3E%3Cpath d='M230 18 l2 6 l6 2 l-6 2 l-2 6 l-2-6 l-6-2 l6-2 z' fill='%23f0509e' opacity='0.12'/%3E%3Ccircle cx='295' cy='26' r='13' fill='none' stroke='%233d8ef8' stroke-width='2' opacity='0.11'/%3E%3Ccircle cx='295' cy='26' r='7' fill='none' stroke='%233d8ef8' stroke-width='2' opacity='0.11'/%3E%3Ccircle cx='295' cy='26' r='2' fill='%233d8ef8' opacity='0.11'/%3E%3Ctext x='50' y='100' font-size='16' fill='%2300c9a7' opacity='0.10' transform='rotate(20,50,100)'%3E✦%3C/text%3E%3Cpath d='M128 78 l16-16 l8 8 l-16 16 z' fill='none' stroke='%23b060ff' stroke-width='2' stroke-linejoin='round' opacity='0.12'/%3E%3Cpath d='M128 78 l-3 11 l11-3 z' fill='none' stroke='%23b060ff' stroke-width='2' stroke-linejoin='round' opacity='0.12'/%3E%3Cpath d='M200 82 c0-5 7-9 10-3 c3-6 10-2 10 3 c0 6-10 13-10 13 c0 0-10-7-10-13 z' fill='%23f0509e' opacity='0.11'/%3E%3Ccircle cx='268' cy='80' r='3' fill='%237c4dff' opacity='0.13'/%3E%3Ccircle cx='280' cy='80' r='3' fill='%237c4dff' opacity='0.13'/%3E%3Ccircle cx='292' cy='80' r='3' fill='%237c4dff' opacity='0.13'/%3E%3Cpath d='M10 148 q12-10 24 0 q12 10 24 0 q12-10 24 0' fill='none' stroke='%2300c9a7' stroke-width='2.5' stroke-linecap='round' opacity='0.10'/%3E%3Ctext x='110' y='158' font-size='20' fill='%23ffb800' opacity='0.12' transform='rotate(10,110,158)'%3E✶%3C/text%3E%3Ccircle cx='185' cy='148' r='12' fill='none' stroke='%233d8ef8' stroke-width='2.5' opacity='0.11'/%3E%3Cpath d='M178 148 l5 6 l9-10' fill='none' stroke='%233d8ef8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.11'/%3E%3Cpath d='M255 135 l-6 13 h5 l-5 13' fill='none' stroke='%23ff6b4a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.12'/%3E%3Cpath d='M305 152 l2 5 l5 2 l-5 2 l-2 5 l-2-5 l-5-2 l5-2 z' fill='%2300c9a7' opacity='0.11'/%3E%3Cpath d='M36 218 l10-14 l10 14 l-10 14 z' fill='none' stroke='%23f0509e' stroke-width='2' stroke-linejoin='round' opacity='0.11'/%3E%3Ctext x='88' y='228' font-size='18' fill='%237c4dff' opacity='0.11' transform='rotate(-20,88,228)'%3E★%3C/text%3E%3Crect x='148' y='205' width='22' height='16' rx='3' fill='none' stroke='%23ffb800' stroke-width='2' opacity='0.12'/%3E%3Cpath d='M155 205 l0 24' stroke='%23ffb800' stroke-width='2' stroke-linecap='round' opacity='0.12'/%3E%3Cpath d='M222 216 c0-4 6-7 8-2 c2-5 8-2 8 2 c0 5-8 11-8 11 c0 0-8-6-8-11 z' fill='%23ff6b4a' opacity='0.10'/%3E%3Cpath d='M270 220 q10-8 20 0 q10 8 20 0' fill='none' stroke='%23b060ff' stroke-width='2.5' stroke-linecap='round' opacity='0.10'/%3E%3Ccircle cx='22' cy='290' r='3' fill='%2300c9a7' opacity='0.12'/%3E%3Ccircle cx='34' cy='278' r='3' fill='%2300c9a7' opacity='0.12'/%3E%3Ccircle cx='46' cy='290' r='3' fill='%2300c9a7' opacity='0.12'/%3E%3Cpath d='M100 286 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5-4.5 l-4.5-1.5 l4.5-1.5 z' fill='%233d8ef8' opacity='0.12'/%3E%3Ccircle cx='168' cy='290' r='11' fill='none' stroke='%237c4dff' stroke-width='2' opacity='0.10'/%3E%3Ccircle cx='168' cy='290' r='5' fill='none' stroke='%237c4dff' stroke-width='2' opacity='0.10'/%3E%3Cpath d='M215 278 l8 12 l8-12 l8 12 l8-12' fill='none' stroke='%23ffb800' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.10'/%3E%3Ctext x='282' y='300' font-size='14' fill='%23f0509e' opacity='0.10' transform='rotate(15,282,300)'%3E✦%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 320px 320px;
+      min-height: 100vh;
+      padding: 72px 28px 140px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+      animation: floatBlob 9s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    body::before {
+      width: 620px; height: 620px;
+      background: radial-gradient(circle, #3d8ef840, #00c9a730);
+      top: -220px; left: -200px;
+    }
+    body::after {
+      width: 540px; height: 540px;
+      background: radial-gradient(circle, #7c4dff35, #f0509e28);
+      bottom: -180px; right: -180px;
+      animation-delay: -4.5s;
+    }
+    @keyframes floatBlob {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(34px,28px) scale(1.09); }
+    }
+
+    /* ── Bulk actions bar ── */
+    .bulk-actions {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      margin-bottom: 14px;
+      background: white;
+      border-radius: 16px;
+      border: 1.5px solid rgba(124,77,255,0.10);
+      box-shadow: 0 4px 18px rgba(61,142,248,0.08);
+      animation: slideIn 0.3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .bulk-actions.visible { display: flex; }
+    .bulk-sel-count {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.3px;
+      flex: 1;
+    }
+    .bulk-sel-count strong { color: var(--purple); }
+    .bulk-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: transform 0.13s, box-shadow 0.13s;
+    }
+    .bulk-btn:active { transform: scale(0.95); }
+    .bulk-btn.del-sel  { background: linear-gradient(135deg, var(--coral), #e03060); color: white; box-shadow: 0 3px 10px rgba(240,80,158,0.25); }
+    .bulk-btn.del-done { background: #f0f4ff; color: var(--text-mid); }
+    .bulk-btn.del-all  { background: #f0f4ff; color: var(--text-mid); }
+    .bulk-btn:hover    { transform: translateY(-1px); }
+
+    /* ── Inline edit ── */
+    .task-item.editing { flex-wrap: wrap; }
+    .task-item.editing .task-text { display: none; }
+    .task-item.editing .task-check { pointer-events: none; opacity: 0.4; flex-shrink: 0; }
+    .task-item.editing .drag-handle { display: none; }
+    .task-item.editing .task-cb { display: none; }
+    .task-edit-input {
+      flex: 1;
+      min-width: 0;
+      border: 2px solid var(--blue);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: #f7f9ff;
+      outline: none;
+      display: none;
+    }
+    .task-item.editing .task-edit-input { display: block; }
+    .btn-edit {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: #c8d4e8;
+      padding: 5px 6px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+      touch-action: manipulation;
+    }
+    .btn-edit:hover { color: var(--blue); background: #eef4ff; }
+    .btn-save {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      border: none;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 8px;
+      display: none;
+      letter-spacing: 0.3px;
+      transition: transform 0.13s;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .task-item.editing .btn-save { display: inline-block; }
+    .task-item.editing .btn-edit { display: none; }
+    .task-item.editing .btn-remove { display: none; }
+    .task-item.editing .task-num  { display: none; }
+    .task-item.editing .task-elapsed { display: none; }
+
+    /* checkbox on task items */
+    .task-cb {
+      width: 18px; height: 18px;
+      border-radius: 5px;
+      border: 2px solid #d4daea;
+      cursor: pointer;
+      flex-shrink: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: white;
+      transition: all 0.18s;
+      position: relative;
+    }
+    .task-cb:checked {
+      background: var(--purple);
+      border-color: var(--purple);
+    }
+    .task-cb:checked::after {
+      content: '✓';
+      position: absolute;
+      top: -1px; left: 2px;
+      font-size: 11px;
+      color: white;
+      font-weight: 800;
+    }
+    .task-item.selecting { cursor: default; }
+
+    /* ── Motivational sidebar messages ── */
+    .motiv-msg {
+      position: fixed;
+      right: 28px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--purple);
+      opacity: 0;
+      max-width: 160px;
+      text-align: right;
+      line-height: 1.5;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+      z-index: 2;
+      white-space: pre-line;
+      transition: opacity 1.4s ease;
+    }
+    .motiv-msg.visible { opacity: 0.32; }
+
+    .wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .header .sparkle-row {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 10px;
+      letter-spacing: 6px;
+      animation: sparkleFloat 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes sparkleFloat {
+      from { transform: translateY(0) scale(1); opacity: 0.85; }
+      to   { transform: translateY(-5px) scale(1.08); opacity: 1; }
+    }
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(110deg, var(--teal) 0%, var(--blue) 38%, var(--purple) 70%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+      line-height: 1.05;
+    }
+    .header p {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    /* ── Shared card ── */
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      border: 1.5px solid rgba(124,77,255,0.09);
+      box-shadow: 0 8px 36px rgba(61,142,248,0.11), 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    /* ── Progress card ── */
+    .progress-card {
+      padding: 36px 36px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 42px rgba(124,77,255,0.14), 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .progress-header .label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+    .progress-header .pct {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      transition: all 0.4s;
+    }
+    .bar-track {
+      background: #e4e9f8;
+      border-radius: 50px;
+      height: 30px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--teal), var(--blue), var(--purple), var(--pink));
+      background-size: 300% 100%;
+      transition: width 0.7s cubic-bezier(.34,1.56,.64,1);
+      width: 0%;
+      position: relative;
+      animation: shimmer 3s linear infinite;
+      will-change: width, background-position;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      right: 2px; top: 3px; bottom: 3px;
+      width: 26px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.28;
+      animation: pulse 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { to { opacity: 0.55; transform: scale(1.15); } }
+
+    .bar-count {
+      position: absolute;
+      right: 10px; top: 50%; transform: translateY(-50%);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem; font-weight: 800;
+      color: rgba(255,255,255,0.85);
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .bar-count.visible { opacity: 1; }
+
+    .bar-track { position: relative; }
+
+    .progress-sub {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      font-weight: 700;
+      text-align: right;
+    }
+
+
+    /* ── Stopwatch card ── */
+    .stopwatch-card {
+      padding: 24px 30px;
+      margin-bottom: 28px;
+    }
+    .sw-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sw-display {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: 2px;
+      min-width: 0;
+      flex-shrink: 1;
+      white-space: nowrap;
+    }
+    .sw-display span.ms {
+      font-size: 1.1rem;
+      color: var(--text-light);
+    }
+    .sw-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .sw-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 20px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      touch-action: manipulation;
+    }
+    .sw-btn:active { transform: scale(0.95); }
+    .sw-btn.start  { background: linear-gradient(135deg, var(--teal), var(--blue)); color: white; box-shadow: 0 3px 12px rgba(0,201,167,0.3); }
+    .sw-btn.pause  { background: linear-gradient(135deg, var(--gold), var(--coral)); color: white; box-shadow: 0 3px 12px rgba(255,184,0,0.3); }
+    .sw-btn.reset  { background: #f0f4ff; color: var(--text-mid); }
+    .sw-btn.expand {
+      background: none;
+      color: var(--text-light);
+      font-size: 0.75rem;
+      padding: 8px 12px;
+      border: 1.5px solid #e4e9f8;
+      border-radius: 10px;
+    }
+    .sw-btn.expand:hover { border-color: var(--purple); color: var(--purple); }
+
+    /* Laps panel */
+    .laps-panel {
+      display: none;
+      margin-top: 20px;
+      border-top: 1.5px solid #f0f3ff;
+      padding-top: 16px;
+    }
+    .laps-panel.open { display: block; }
+    .laps-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
+    }
+    .laps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .lap-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      background: #f7f9ff;
+      border-radius: 10px;
+      animation: slideIn 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .lap-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .lap-task {
+      flex: 1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lap-time {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--purple);
+    }
+    .lap-split {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-weight: 700;
+    }
+    .lap-row.pause-row {
+      background: #fff8f0;
+      border: 1.5px dashed #ffd4a8;
+    }
+    .lap-row.pause-row .lap-task {
+      color: var(--text-light);
+      font-style: italic;
+      font-weight: 700;
+    }
+    .lap-row.pause-row .lap-time {
+      color: var(--gold);
+    }
+    .lap-row.pause-row .lap-split {
+      color: #f0b070;
+    }
+
+    /* ── Add section ── */
+    .add-section {
+      padding: 22px 26px;
+      margin-bottom: 28px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+    }
+    .add-input-wrap { flex: 1; position: relative; }
+    .add-section input[type="text"],
+    .add-section textarea {
+      width: 100%;
+      border: 2px solid #e2e8f5;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      outline: none;
+      background: #f7f9ff;
+      transition: border-color 0.2s, background 0.2s;
+      display: block;
+    }
+    .add-section input[type="text"]:focus,
+    .add-section textarea:focus { border-color: var(--blue); background: white; }
+    .add-section input[type="text"]::placeholder,
+    .add-section textarea::placeholder { color: #b8c4d8; font-weight: 600; }
+    .add-section textarea {
+      resize: none;
+      height: auto;
+      min-height: 80px;
+      max-height: 320px;
+      overflow-y: auto;
+      line-height: 1.7;
+    }
+    .bulk-hint {
+      font-size: 0.74rem;
+      color: var(--text-light);
+      font-weight: 700;
+      margin-top: 6px;
+      padding-left: 4px;
+    }
+    .btn-add {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 26px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 16px rgba(124,77,255,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      flex-shrink: 0;
+      align-self: flex-end;
+      touch-action: manipulation;
+    }
+    .btn-add:hover  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,77,255,0.45); }
+    .btn-add:active { transform: scale(0.97); }
+
+    /* ── Task list ── */
+    .tasks-container { display: flex; flex-direction: column; gap: 14px; contain: layout style; }
+
+    .task-item {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border: 1.5px solid rgba(124,77,255,0.08);
+      box-shadow: 0 4px 18px rgba(61,142,248,0.08);
+      transition: transform 0.22s, box-shadow 0.22s, opacity 0.22s;
+      animation: slideIn 0.42s cubic-bezier(.34,1.56,.64,1);
+      border-left: 4px solid transparent;
+      touch-action: manipulation;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .task-item:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(61,142,248,0.15); }
+    .task-item.done  { background: linear-gradient(90deg, #f0fff9, var(--card)); }
+    .task-item.done .task-text { text-decoration: line-through; color: #aab4c8; }
+    .task-item.dragging  { opacity: 0.35; transform: scale(0.98); box-shadow: none !important; }
+    .task-item.drag-over { box-shadow: 0 0 0 2.5px var(--blue), 0 8px 24px rgba(61,142,248,0.18) !important; transform: none !important; }
+
+    .drag-handle {
+      cursor: grab; color: #c8d4e0; font-size: 1.05rem; flex-shrink: 0;
+      padding: 2px 4px; border-radius: 6px; line-height: 1;
+      opacity: 0; transition: opacity 0.18s, color 0.18s; user-select: none;
+    }
+    .task-item:hover .drag-handle { opacity: 1; }
+    .drag-handle:hover { color: var(--purple); }
+    .task-item.done .drag-handle { visibility: hidden; }
+    /* Hide drag handle entirely on touch screens */
+    @media (pointer: coarse) { .drag-handle { display: none !important; } }
+
+    .task-elapsed {
+      font-size: 0.7rem; font-weight: 800; color: var(--teal);
+      background: #f0fff9; border-radius: 7px; padding: 3px 8px;
+      border: 1px solid rgba(0,201,167,0.2); white-space: nowrap; flex-shrink: 0;
+    }
+
+    .task-item:nth-child(5n+1) { border-left-color: var(--blue); }
+    .task-item:nth-child(5n+2) { border-left-color: var(--pink); }
+    .task-item:nth-child(5n+3) { border-left-color: var(--teal); }
+    .task-item:nth-child(5n+4) { border-left-color: var(--gold); }
+    .task-item:nth-child(5n+5) { border-left-color: var(--violet); }
+    .task-item.done { border-left-color: var(--green) !important; }
+
+    .task-check {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid #d4daea;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: white;
+      background: white;
+      transition: all 0.25s;
+    }
+    .task-check:hover { border-color: var(--green); transform: scale(1.12); background: #f0fff9; }
+    .task-item.done .task-check { background: var(--green); border-color: var(--green); }
+
+    /* Hide edit/remove by default, reveal on hover */
+    .task-item .btn-edit,
+    .task-item .btn-remove { opacity: 0; transition: opacity 0.18s, color 0.2s, background 0.2s; }
+    .task-item:hover .btn-edit,
+    .task-item:hover .btn-remove { opacity: 1; }
+    .task-item.editing .btn-save { opacity: 1; }
+
+    .task-text {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      transition: color 0.3s;
+      line-height: 1.4;
+    }
+    .task-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #b0bcd0;
+      background: #f2f5fc;
+      border-radius: 7px;
+      padding: 3px 9px;
+    }
+    .btn-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: #ccd4e0;
+      padding: 5px 7px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .btn-remove:hover { color: var(--coral); background: #fff2ee; }
+
+    /* ── Subtask add-row (inline input under a task) ── */
+    .subtask-add-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 14px 8px 68px;
+      animation: slideIn 0.3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .subtask-add-input {
+      flex: 1; border: 2px solid var(--blue);
+      border-radius: 10px; padding: 7px 12px;
+      font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700;
+      color: var(--text-dark); background: #f7f9ff; outline: none;
+      transition: border-color 0.2s;
+    }
+    .subtask-add-input:focus { border-color: var(--purple); background: white; }
+    .subtask-add-btn {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: white; border: none; border-radius: 9px;
+      padding: 7px 14px; font-family: 'Syne', sans-serif;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      white-space: nowrap; touch-action: manipulation;
+      transition: transform 0.13s;
+    }
+    .subtask-add-btn:active { transform: scale(0.95); }
+    .subtask-cancel-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-light); font-size: 0.85rem; padding: 6px;
+      border-radius: 8px; transition: color 0.18s; touch-action: manipulation;
+    }
+    .subtask-cancel-btn:hover { color: var(--coral); }
+
+    /* ── Subtask item ── */
+    .subtask-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 14px 9px 60px;
+      border-top: 1px solid rgba(124,77,255,0.06);
+      position: relative;
+      transition: background 0.18s;
+    }
+    .subtask-item:last-of-type { border-radius: 0 0 16px 16px; }
+    .subtask-item.done .subtask-text { text-decoration: line-through; color: #aab4c8; }
+    .subtask-item::before {
+      content: '';
+      position: absolute; left: 40px; top: 50%;
+      width: 12px; height: 1.5px;
+      background: #d4daea; transform: translateY(-50%);
+    }
+    .subtask-check {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #d4daea; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.72rem; font-weight: 800;
+      color: white; background: white;
+      transition: all 0.22s; touch-action: manipulation;
+    }
+    .subtask-check:hover { border-color: var(--green); background: #f0fff9; }
+    .subtask-item.done .subtask-check { background: var(--green); border-color: var(--green); }
+    .subtask-text {
+      flex: 1; font-size: 0.88rem; font-weight: 700;
+      color: var(--text-dark); line-height: 1.3;
+    }
+    .subtask-elapsed {
+      font-size: 0.64rem; font-weight: 800; color: var(--teal);
+      background: #f0fff9; border-radius: 6px; padding: 2px 6px;
+      border: 1px solid rgba(0,201,167,0.18); white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-subtask-remove {
+      background: none; border: none; cursor: pointer;
+      font-size: 0.8rem; color: #d4daea; padding: 4px 5px;
+      border-radius: 6px; opacity: 0;
+      transition: color 0.18s, opacity 0.18s; touch-action: manipulation;
+    }
+    .subtask-item:hover .btn-subtask-remove { opacity: 1; }
+    .btn-subtask-remove:hover { color: var(--coral); }
+    .btn-subtask-edit {
+      background: none; border: none; cursor: pointer;
+      font-size: 0.78rem; color: #d4daea; padding: 4px 5px;
+      border-radius: 6px; opacity: 0;
+      transition: color 0.18s, opacity 0.18s; touch-action: manipulation;
+    }
+    .subtask-item:hover .btn-subtask-edit { opacity: 1; }
+    .btn-subtask-edit:hover { color: var(--blue); }
+    .subtask-edit-input {
+      flex: 1; border: 2px solid var(--blue); border-radius: 8px;
+      padding: 4px 10px; font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem; font-weight: 700; color: var(--text-dark);
+      background: #f7f9ff; outline: none; display: none;
+    }
+    .subtask-item.editing .subtask-edit-input { display: block; }
+    .subtask-item.editing .subtask-text { display: none; }
+    .subtask-item.editing .btn-subtask-edit { display: none; }
+    .subtask-item.editing .btn-subtask-remove { display: none; }
+    .subtask-item.editing .subtask-elapsed { display: none; }
+    .btn-subtask-save {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      border: none; cursor: pointer; font-size: 0.7rem;
+      font-family: 'Syne', sans-serif; font-weight: 700; color: white;
+      padding: 4px 10px; border-radius: 7px; display: none;
+      touch-action: manipulation;
+    }
+    .subtask-item.editing .btn-subtask-save { display: inline-block; }
+    @media (pointer: coarse) { .btn-subtask-edit { opacity: 0.55; } }
+    @media (prefers-color-scheme: dark) {
+      .subtask-edit-input { background: #1e2135; color: var(--text-dark); border-color: var(--blue); }
+    }
+
+    /* btn-subtask-add on each task row */
+    .btn-subtask-add {
+      background: none; border: 1.5px solid #e4e9f8;
+      border-radius: 8px; padding: 4px 9px;
+      font-size: 0.7rem; font-family: 'Syne', sans-serif; font-weight: 700;
+      color: var(--text-light); cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
+      transition: border-color 0.18s, color 0.18s, background 0.18s;
+      touch-action: manipulation; opacity: 0;
+    }
+    .task-item:hover .btn-subtask-add { opacity: 1; }
+    .btn-subtask-add:hover { border-color: var(--purple); color: var(--purple); background: #f5f0ff; }
+    .task-item.done .btn-subtask-add { display: none; }
+
+    /* subtask progress mini-bar under task text when subtasks exist */
+    .subtask-progress-wrap {
+      width: 100%; margin-top: 4px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .subtask-mini-bar {
+      flex: 1; height: 4px; background: #e4e9f8; border-radius: 4px; overflow: hidden;
+    }
+    .subtask-mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      border-radius: 4px;
+      transition: width 0.5s cubic-bezier(.34,1.56,.64,1);
+    }
+    .subtask-mini-label {
+      font-size: 0.65rem; font-weight: 800; color: var(--text-light); white-space: nowrap;
+    }
+
+    /* task-text-wrap — lets us stack text + mini bar */
+    .task-text-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    /* mobile — always show subtask remove btn */
+    @media (pointer: coarse) {
+      .btn-subtask-remove { opacity: 0.55; }
+      .btn-subtask-add    { opacity: 0.7;  }
+      .task-item:hover .btn-subtask-add { opacity: 0.7; }
+    }
+
+    /* dark mode subtask tweaks */
+    @media (prefers-color-scheme: dark) {
+      .subtask-item { border-color: rgba(124,77,255,0.1); }
+      .subtask-item::before { background: #2e3248; }
+      .subtask-check { background: #1a1d27; border-color: #2e3248; }
+      .subtask-add-input { background: #1e2135; color: var(--text-dark); border-color: var(--blue); }
+      .subtask-add-input:focus { background: #252840; }
+      .subtask-elapsed { background: #121e1a; border-color: rgba(0,201,167,0.2); }
+      .btn-subtask-add { border-color: #2e3248; }
+      .subtask-mini-bar { background: #252836; }
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      color: var(--text-light);
+      font-weight: 700;
+      font-size: 0.97rem;
+    }
+    .empty-state .icon { font-size: 2.8rem; display: block; margin-bottom: 14px; }
+
+    /* ── Confetti canvas ── */
+    .confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 998; }
+
+    /* ── Non-blocking mid-task corner toast ── */
+    .cel-toast {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 1002;
+      background: white;
+      border-radius: 20px;
+      padding: 16px 20px;
+      display: flex; gap: 14px; align-items: center;
+      max-width: 320px; width: calc(100vw - 56px);
+      box-shadow: 0 12px 40px rgba(61,142,248,0.18), 0 0 0 1.5px rgba(124,77,255,0.08);
+      transform: translateY(120px); opacity: 0;
+      transition: transform 0.42s cubic-bezier(.34,1.56,.64,1), opacity 0.3s ease;
+      pointer-events: auto;
+    }
+    .cel-toast.show { transform: translateY(0); opacity: 1; }
+    .cel-toast.hide { transform: translateY(16px); opacity: 0; transition: transform 0.28s ease, opacity 0.28s ease; }
+    .cel-toast .ct-emoji { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+    .cel-toast .ct-body { flex: 1; min-width: 0; }
+    .cel-toast .ct-title {
+      font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 800;
+      color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+    .cel-toast .ct-msg {
+      font-size: 0.88rem; font-weight: 700; color: var(--text-dark); line-height: 1.35;
+    }
+    .cel-toast .ct-progress {
+      position: absolute; bottom: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--purple));
+      border-radius: 0 0 20px 20px;
+      animation: ctBar 3.8s linear forwards;
+    }
+    @keyframes ctBar { from { width: 100%; } to { width: 0%; } }
+
+    /* ── Final "all done" modal — kept as full overlay ── */
+    #celebration {
+      position: fixed; inset: 0; z-index: 999;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(16,24,48,0.38);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    #celebration.active { display: flex; }
+
+    .toast {
+      background: white;
+      border-radius: 28px;
+      padding: 44px 52px;
+      text-align: center;
+      box-shadow: 0 28px 72px rgba(124,77,255,0.24), 0 0 0 1.5px rgba(124,77,255,0.1);
+      pointer-events: auto;
+      animation: popIn 0.52s cubic-bezier(.34,1.56,.64,1);
+      max-width: 420px; width: 90%;
+      position: relative; z-index: 1000;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5) translateY(50px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .toast .big-emoji {
+      font-size: 3.6rem; display: block; margin-bottom: 14px;
+      animation: wiggle 0.75s ease-in-out infinite alternate;
+    }
+    @keyframes wiggle {
+      from { transform: rotate(-8deg) scale(1); }
+      to   { transform: rotate(8deg) scale(1.14); }
+    }
+    .toast h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--gold), var(--coral), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 10px; line-height: 1.2;
+    }
+    .toast p { color: var(--text-mid); font-size: 0.97rem; font-weight: 700; line-height: 1.6; }
+    .toast .stats-mini {
+      display: flex; justify-content: center; gap: 16px; margin: 20px 0 4px; flex-wrap: wrap;
+    }
+    .toast .stat-pill {
+      background: linear-gradient(135deg, #f0f4ff, #f8f0ff);
+      border-radius: 40px; padding: 8px 18px;
+      border: 1.5px solid rgba(124,77,255,0.12);
+    }
+    .toast .stat-pill .n {
+      font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+      color: var(--purple); display: block; line-height: 1.1;
+    }
+    .toast .stat-pill .l {
+      font-size: 0.7rem; font-weight: 800; color: var(--text-light);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .toast .dismiss-btn {
+      margin: 24px auto 0; display: block;
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      color: white; border: none; border-radius: 14px; padding: 13px 34px;
+      font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 5px 16px rgba(255,184,0,0.4);
+      letter-spacing: 0.4px; transition: transform 0.15s, box-shadow 0.15s;
+      touch-action: manipulation;
+    }
+    .toast .dismiss-btn:hover { transform: translateY(-2px); }
+
+    /* scrollbar for laps */
+    .laps-list::-webkit-scrollbar { width: 4px; }
+    .laps-list::-webkit-scrollbar-track { background: transparent; }
+    .laps-list::-webkit-scrollbar-thumb { background: #d4daea; border-radius: 4px; }
+
+    /* ── Session Summary modal ── */
+    #summaryOverlay {
+      position: fixed; inset: 0; z-index: 1001;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(16,24,48,0.44);
+      backdrop-filter: blur(5px);
+    }
+    #summaryOverlay.active { display: flex; }
+    .summary-card {
+      background: white; border-radius: 28px; padding: 36px 40px 30px;
+      max-width: 460px; width: 92%;
+      max-height: 88vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 28px 72px rgba(124,77,255,0.22), 0 0 0 1.5px rgba(124,77,255,0.08);
+      animation: popIn 0.46s cubic-bezier(.34,1.56,.64,1); text-align: center;
+    }
+    .summary-emoji { font-size: 2.6rem; display: block; margin-bottom: 8px; flex-shrink: 0; }
+    .summary-title {
+      font-family: 'Syne', sans-serif; font-size: 1.45rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 5px; flex-shrink: 0;
+    }
+    .summary-sub { font-size: 0.88rem; font-weight: 700; color: var(--text-light); margin-bottom: 20px; flex-shrink: 0; }
+    .summary-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; flex-shrink: 0;
+    }
+    .summary-stat {
+      background: linear-gradient(135deg, #f4f7ff, #f9f0ff);
+      border-radius: 16px; padding: 16px 12px;
+      border: 1.5px solid rgba(124,77,255,0.09);
+    }
+    .summary-stat .sn {
+      font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 800;
+      color: var(--purple); display: block; line-height: 1.1; margin-bottom: 4px;
+    }
+    .summary-stat .sl {
+      font-size: 0.68rem; font-weight: 800; color: var(--text-light);
+      text-transform: uppercase; letter-spacing: 0.7px;
+    }
+    .summary-task-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid #f0f4ff; text-align: left;
+    }
+    .summary-task-row:last-child { border-bottom: none; }
+    .summary-task-name {
+      flex: 1; font-size: 0.83rem; font-weight: 700; color: var(--text-dark);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .summary-task-time {
+      font-size: 0.75rem; font-weight: 800; color: var(--text-light);
+      background: #f2f5fc; border-radius: 7px; padding: 3px 8px; flex-shrink: 0;
+    }
+    .summary-task-time.fastest { color: var(--teal); background: #f0fff9; }
+    .summary-task-time.slowest { color: var(--coral); background: #fff4f2; }
+    .summary-btns { display: flex; gap: 10px; justify-content: center; flex-shrink: 0; padding-top: 4px; }
+    .summary-btn {
+      border: none; border-radius: 14px; padding: 12px 28px;
+      font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.14s, box-shadow 0.14s; letter-spacing: 0.3px;
+    }
+    .summary-btn.primary {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: white; box-shadow: 0 4px 14px rgba(0,201,167,0.3);
+    }
+    .summary-btn.primary:hover { transform: translateY(-2px); }
+    .summary-btn.secondary { background: #f2f5fc; color: var(--text-mid); }
+    .summary-btn.secondary:hover { background: #e8edf9; }
+    #summaryTaskList::-webkit-scrollbar { width: 4px; }
+    #summaryTaskList::-webkit-scrollbar-track { background: transparent; }
+    #summaryTaskList::-webkit-scrollbar-thumb { background: #d4daea; border-radius: 4px; }
+
+    /* ── Keyboard shortcut hint ── */
+    .shortcut-hint {
+      font-size: 0.7rem; font-weight: 700; color: #b8c8e0;
+      text-align: right; margin-top: 5px; user-select: none;
+    }
+    kbd {
+      display: inline-block; background: #f0f3fb;
+      border: 1.5px solid #dce3f0; border-radius: 5px;
+      padding: 1px 5px; font-family: 'Syne', sans-serif;
+      font-size: 0.68rem; font-weight: 700; color: var(--text-mid); line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE — tablet & mobile
+    ══════════════════════════════════════ */
+    @media (max-width: 600px) {
+      body { padding: 36px 14px 100px; }
+
+      /* Header */
+      .header { margin-bottom: 28px; }
+      .header h1 { font-size: 2rem; letter-spacing: -0.5px; }
+      .header p  { font-size: 0.86rem; margin-top: 8px; }
+
+      /* Hide motivational messages — too cluttered on mobile */
+      .motiv-msg { display: none !important; }
+
+      /* Cards */
+      .card { border-radius: 18px; }
+      .progress-card  { padding: 20px 18px 16px; margin-bottom: 16px; }
+      .stopwatch-card { padding: 16px 16px 16px; margin-bottom: 16px; }
+      .add-section    { padding: 14px 14px; margin-bottom: 16px; gap: 10px; flex-direction: column; align-items: stretch; }
+
+      /* Progress */
+      .progress-header .pct { font-size: 1.9rem; }
+      .bar-track { height: 20px; }
+
+      /* Stopwatch — display full width, controls below */
+      .sw-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .sw-display { font-size: 2.2rem; letter-spacing: 1px; width: 100%; }
+      .sw-controls { width: 100%; justify-content: flex-start; gap: 8px; }
+      .sw-btn { padding: 9px 16px; font-size: 0.78rem; flex: 1; text-align: center; }
+      .sw-btn.expand { flex: 0 0 auto; }
+
+      /* Lap rows */
+      .lap-row { gap: 7px; padding: 7px 10px; }
+      .lap-task { font-size: 0.78rem; }
+      .lap-split { font-size: 0.67rem; }
+      .lap-time  { font-size: 0.75rem; }
+
+      /* Add button full width */
+      .btn-add { align-self: stretch; text-align: center; padding: 13px; }
+      .shortcut-hint { display: none; }
+
+      /* Task items */
+      .task-item { padding: 13px 13px; gap: 9px; border-radius: 14px; }
+      .task-text { font-size: 0.91rem; }
+      .task-num  { display: none; }
+      .task-elapsed { font-size: 0.64rem; padding: 2px 6px; }
+
+      /* Always show edit/remove on mobile — no hover state */
+      .task-item .btn-edit,
+      .task-item .btn-remove { opacity: 0.55; }
+
+      /* Bulk actions bar — wrap */
+      .bulk-actions { flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-radius: 14px; }
+      .bulk-sel-count { width: 100%; margin-bottom: 2px; font-size: 0.78rem; }
+      .bulk-btn { flex: 1 1 auto; text-align: center; padding: 8px 8px; font-size: 0.72rem; min-width: 0; }
+
+      /* Celebration toast */
+      .toast { padding: 26px 22px; border-radius: 20px; }
+      .toast h2 { font-size: 1.2rem; }
+      .toast p  { font-size: 0.86rem; }
+      .toast .stats-mini { gap: 8px; }
+      .toast .stat-pill { padding: 6px 10px; }
+      .toast .stat-pill .n { font-size: 1rem; }
+      .toast .dismiss-btn { padding: 11px 24px; font-size: 0.85rem; }
+
+      /* Session summary */
+      .summary-card { padding: 26px 18px 20px; border-radius: 20px; max-height: 92vh; }
+      .summary-title { font-size: 1.2rem; }
+      .summary-grid { gap: 8px; }
+      .summary-stat { padding: 11px 8px; border-radius: 12px; }
+      .summary-stat .sn { font-size: 1.05rem; }
+      .summary-btns { flex-direction: column; gap: 8px; }
+      .summary-btn  { width: 100%; text-align: center; padding: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .header h1 { font-size: 1.65rem; }
+      .sw-display { font-size: 1.85rem; }
+      .progress-header .pct { font-size: 1.6rem; }
+      .sw-btn { padding: 8px 10px; font-size: 0.72rem; }
+    }
+
+    /* ── Pause infinite background animations when tab is hidden ── */
+    body.page-hidden::before,
+    body.page-hidden::after { animation-play-state: paused !important; }
+    body.page-hidden .bar-fill { animation-play-state: paused !important; }
+    body.page-hidden .bar-fill::after { animation-play-state: paused !important; }
+    body.page-hidden .motiv-msg { transition: none !important; }
+
+    /* ══════════════════════════════════════
+       DARK MODE
+    ══════════════════════════════════════ */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #0f1117;
+        --card:      #1a1d27;
+        --text-dark: #e8edf8;
+        --text-mid:  #9aa3b8;
+        --text-light:#5a6480;
+      }
+
+      body {
+        background-color: var(--bg);
+      }
+
+      /* Cards */
+      .card {
+        border-color: rgba(124,77,255,0.14);
+        box-shadow: 0 8px 36px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.2);
+      }
+      .progress-card {
+        box-shadow: 0 8px 42px rgba(124,77,255,0.18), 0 2px 6px rgba(0,0,0,0.2);
+      }
+
+      /* Progress bar track */
+      .bar-track { background: #252836; }
+
+      /* Stopwatch */
+      .sw-btn.reset  { background: #252836; color: var(--text-mid); }
+      .sw-btn.expand { background: none; border-color: #2e3248; color: var(--text-mid); }
+      .sw-btn.expand:hover { border-color: var(--purple); color: var(--purple); }
+
+      /* Laps */
+      .lap-row { background: #212435; }
+      .lap-row.pause-row { background: #241e18; border-color: #4a3520; }
+
+      /* Inputs */
+      .add-section input[type="text"],
+      .add-section textarea {
+        background: #212435; border-color: #2e3248; color: var(--text-dark);
+      }
+      .add-section input[type="text"]:focus,
+      .add-section textarea:focus { background: #252840; border-color: var(--blue); }
+      .add-section input[type="text"]::placeholder,
+      .add-section textarea::placeholder { color: #3a4260; }
+
+      /* Task items */
+      .task-item {
+        background: var(--card);
+        border-color: rgba(124,77,255,0.1);
+        box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+      }
+      .task-item:hover { box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+      .task-item.done  { background: linear-gradient(90deg, #131d1a, var(--card)); }
+      .task-item.done .task-text { color: #3a4a5a; }
+
+      .task-num { background: #252836; color: #3a4260; }
+      .task-edit-input { background: #1e2135; border-color: var(--blue); color: var(--text-dark); }
+      .task-elapsed { background: #121e1a; border-color: rgba(0,201,167,0.2); }
+
+      /* Checkboxes */
+      .task-cb { background: #1a1d27; border-color: #2e3248; }
+
+      /* Bulk bar */
+      .bulk-actions { background: #1a1d27; border-color: rgba(124,77,255,0.12); }
+      .bulk-btn.del-done,
+      .bulk-btn.del-all { background: #252836; color: var(--text-mid); }
+
+      /* Corner cel-toast */
+      .cel-toast { background: #1a1d27; box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1.5px rgba(124,77,255,0.12); }
+      .cel-toast .ct-msg { color: var(--text-dark); }
+
+      /* Egg toasts (inline style so we patch via filter) */
+
+      /* Final toast */
+      .toast { background: #1a1d27; }
+      .toast p { color: var(--text-mid); }
+      .toast .stat-pill { background: linear-gradient(135deg, #1e2240, #201c30); border-color: rgba(124,77,255,0.18); }
+
+      /* Summary */
+      .summary-card { background: #1a1d27; }
+      .summary-stat { background: linear-gradient(135deg, #1e2240, #1c1830); border-color: rgba(124,77,255,0.13); }
+      .summary-task-row { border-color: #252836; }
+      .summary-task-name { color: var(--text-dark); }
+      .summary-task-time { background: #252836; }
+      .summary-btn.secondary { background: #252836; color: var(--text-mid); }
+
+      /* kbd */
+      kbd { background: #1e2135; border-color: #2e3248; color: var(--text-mid); }
+    }
+  </style>
+</head>
+<body>
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+<!-- Motivational messages (positioned by JS) -->
+<div class="motiv-msg" id="motivMsg"  style="right:28px;text-align:right;"></div>
+<div class="motiv-msg" id="motivMsg2" style="left:28px; text-align:left;"></div>
+
+<div id="celebration" onclick="handleOverlayClick(event)">
+  <div class="toast" id="toastBox">
+    <span class="big-emoji" id="toastEmoji">✅</span>
+    <h2 id="toastTitle">That's one down.</h2>
+    <p id="toastMsg"></p>
+    <div class="stats-mini" id="toastStats" style="display:none"></div>
+    <button class="dismiss-btn" id="dismissBtn" onclick="dismissCelebration()">Keep going →</button>
+  </div>
+</div>
+
+<div class="wrapper">
+  <div class="header">
+    <h1>Progress Tracker</h1>
+    <p>Add tasks. Check them off. Celebrate every win.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="card progress-card">
+    <div class="progress-header">
+      <span class="label">Overall Progress</span>
+      <span class="pct" id="pctText">0%</span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" id="barFill"></div>
+      <div class="bar-count" id="barCount"></div>
+    </div>
+    <div class="progress-sub" id="progressSub">Add tasks to get started</div>
+  </div>
+
+  <!-- Stopwatch -->
+  <div class="card stopwatch-card">
+    <div class="sw-top">
+      <div class="sw-display" id="swDisplay">00:00<span class="ms">.00</span></div>
+      <div class="sw-controls">
+        <button class="sw-btn start" id="swStartBtn" onclick="swToggle()">Start</button>
+        <button class="sw-btn reset" id="swResetBtn" onclick="swReset()">Reset</button>
+        <button class="sw-btn expand" id="swExpandBtn" onclick="swToggleLaps()">Laps ▾</button>
+      </div>
+    </div>
+    <div class="laps-panel" id="lapsPanel">
+      <div class="laps-label">Task completion laps</div>
+      <div class="laps-list" id="lapsList">
+        <div style="color:var(--text-light);font-size:0.83rem;font-weight:700;padding:4px 8px;">
+          No laps yet — complete a task to record one.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add task -->
+  <div class="card add-section" id="addSection">
+    <div class="add-input-wrap">
+      <input type="text" id="taskInput"
+             placeholder="What needs to get done? (Enter to add)"
+             onkeydown="handleInputKey(event)"
+             oninput="checkInputMode()"
+             maxlength="120"/>
+      <textarea id="bulkInput"
+                placeholder="Multiple tasks — one per line. Hit Ctrl+Enter to add all."
+                onkeydown="handleBulkKey(event)"
+                oninput="growBulk()"
+                style="display:none"></textarea>
+      <div class="bulk-hint" id="bulkHint" style="display:none">Ctrl + Enter to add all tasks</div>
+      <div class="shortcut-hint">Press <kbd>/</kbd> to focus</div>
+    </div>
+    <button class="btn-add" onclick="addTask()">+ Add</button>
+  </div>
+
+  <!-- Bulk actions -->
+  <div class="bulk-actions" id="bulkActions">
+    <span class="bulk-sel-count" id="bulkCount"><strong>0</strong> selected</span>
+    <button class="bulk-btn del-done" onclick="bulkDeleteDone()">Delete done</button>
+    <button class="bulk-btn del-sel"  onclick="bulkDeleteSelected()">Delete selected</button>
+    <button class="bulk-btn del-all"  onclick="bulkDeleteAll()">Clear all</button>
+  </div>
+
+  <!-- Tasks -->
+  <div class="tasks-container" id="tasksList">
+    <div class="empty-state">
+      <span class="icon">📋</span>
+      No tasks yet — add one above to get rolling.
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ═══════════════════════════════════════════
+     DATA
+  ═══════════════════════════════════════════ */
+  // Each task: { id, text, done, origIdx, subtasks: [{id, text, done}] }
+  let tasks        = [];
+  let taskIdCounter = 0;
+  let sessionStart  = Date.now();
+
+  /* ── Cached DOM refs — resolved once, reused everywhere ── */
+  const $ = id => document.getElementById(id);
+  const dom = {};
+  function initDom() {
+    dom.swDisplay    = $('swDisplay');
+    dom.swStartBtn   = $('swStartBtn');
+    dom.swResetBtn   = $('swResetBtn');
+    dom.swExpandBtn  = $('swExpandBtn');
+    dom.lapsPanel    = $('lapsPanel');
+    dom.lapsList     = $('lapsList');
+    dom.barFill      = $('barFill');
+    dom.barCount     = $('barCount');
+    dom.pctText      = $('pctText');
+    dom.progressSub  = $('progressSub');
+    dom.celebration  = $('celebration');
+    dom.tasksList    = $('tasksList');
+    dom.bulkActions  = $('bulkActions');
+    dom.bulkCount    = $('bulkCount');
+    dom.taskInput    = $('taskInput');
+    dom.bulkInput    = $('bulkInput');
+    dom.bulkHint     = $('bulkHint');
+    dom.addSection   = $('addSection');
+    dom.toastBox     = $('toastBox');
+    dom.toastEmoji   = $('toastEmoji');
+    dom.toastTitle   = $('toastTitle');
+    dom.toastMsg     = $('toastMsg');
+    dom.toastStats   = $('toastStats');
+    dom.dismissBtn   = $('dismissBtn');
+    dom.swDisplay    = $('swDisplay');
+  }
+
+  /* ═══════════════════════════════════════════
+     STOPWATCH
+  ═══════════════════════════════════════════ */
+  let swRunning     = false;
+  let swStartTime   = 0;
+  let swElapsed     = 0;
+  let swRaf         = null;
+  let laps          = [];
+  let lapsOpen      = false;
+  let lastLapTime   = 0;
+  let pauseStart    = 0;
+
+  const lapColors = ['#00c9a7','#3d8ef8','#7c4dff','#f0509e','#ffb800','#ff6b4a','#b060ff','#00d68f'];
+
+  function fmtTime(ms, showMs = true) {
+    const totalSec = Math.floor(ms / 1000);
+    const hrs = Math.floor(totalSec / 3600);
+    const min = String(Math.floor((totalSec % 3600) / 60)).padStart(2,'0');
+    const sec = String(totalSec % 60).padStart(2,'0');
+    const cs  = String(Math.floor((ms % 1000) / 10)).padStart(2,'0');
+    const hPart = hrs > 0 ? `${String(hrs).padStart(2,'0')}:` : '';
+    const hPartSpan = hrs > 0 ? `<span class="ms">${String(hrs).padStart(2,'0')}h </span>` : '';
+    return showMs
+      ? `${hPartSpan}${min}:${sec}<span class="ms">.${cs}</span>`
+      : `${hPart}${min}:${sec}.${cs}`;
+  }
+
+  function swTick() {
+    if (!swRunning) return;
+    if (!document.hidden) {
+      const now = swElapsed + (Date.now() - swStartTime);
+      dom.swDisplay.innerHTML = fmtTime(now);
+    }
+    swRaf = requestAnimationFrame(swTick);
+  }
+
+  function swToggle() {
+    if (!swRunning) {
+      // Resuming — record how long the pause lasted
+      if (pauseStart > 0) {
+        const pauseDur = Date.now() - pauseStart;
+        laps.push({ type: 'pause', pauseDur, total: swElapsed });
+        lastLapTime = swElapsed; // reset split baseline after pause
+        renderLaps();
+        if (!lapsOpen) swToggleLaps();
+        pauseStart = 0;
+      }
+      swStartTime = Date.now();
+      swRunning   = true;
+      dom.swStartBtn.textContent = 'Pause';
+      dom.swStartBtn.className   = 'sw-btn pause';
+      swTick();
+    } else {
+      swElapsed += Date.now() - swStartTime;
+      swRunning  = false;
+      pauseStart = Date.now();
+      cancelAnimationFrame(swRaf);
+      dom.swStartBtn.textContent = 'Resume';
+      dom.swStartBtn.className   = 'sw-btn start';
+      saveState();
+    }
+  }
+
+  function swReset() {
+    swRunning  = false;
+    pauseStart = 0;
+    cancelAnimationFrame(swRaf);
+    swElapsed   = 0;
+    lastLapTime = 0;
+    laps        = [];
+    lapsOpen    = false;
+    sessionStart = Date.now(); // reset session clock
+    dom.swDisplay.innerHTML = '00:00<span class="ms">.00</span>';
+    dom.swStartBtn.textContent = 'Start';
+    dom.swStartBtn.className   = 'sw-btn start';
+    dom.lapsPanel.classList.remove('open');
+    dom.swExpandBtn.textContent = 'Laps ▾';
+    renderLaps();
+    if (typeof saveState === 'function') saveState();
+  }
+
+  function swStart() {
+    if (swRunning) return;
+    swStartTime = Date.now();
+    swRunning   = true;
+    dom.swStartBtn.textContent = 'Pause';
+    dom.swStartBtn.className   = 'sw-btn pause';
+    swTick();
+  }
+
+  function swGetNow() {
+    return swRunning ? swElapsed + (Date.now() - swStartTime) : swElapsed;
+  }
+
+  function swRecordLap(taskText) {
+    const now   = swGetNow();
+    const split = now - lastLapTime;
+    laps.push({ taskText, total: now, split });
+    lastLapTime = now;
+    renderLaps();
+    if (!lapsOpen) swToggleLaps();
+    // Notify the service worker a lap was recorded (resets threshold clock)
+  }
+
+  function swToggleLaps() {
+    lapsOpen = !lapsOpen;
+    dom.lapsPanel.classList.toggle('open', lapsOpen);
+    dom.swExpandBtn.textContent = lapsOpen ? 'Laps ▴' : 'Laps ▾';
+  }
+
+  function renderLaps() {
+    const el = dom.lapsList;
+    if (laps.length === 0) {
+      el.innerHTML = '<div style="color:var(--text-light);font-size:0.83rem;font-weight:700;padding:4px 8px;">No laps yet — complete a task to record one.</div>';
+      return;
+    }
+    el.innerHTML = '';
+    // Build reversed list with a colour index counter (O(n) not O(n²))
+    const reversed = [...laps].reverse();
+    // Count task laps from the end so colour index matches original order
+    const totalTaskLaps = laps.filter(l => l.type !== 'pause').length;
+    let colIdx = totalTaskLaps - 1;
+    reversed.forEach((lap) => {
+      const row = document.createElement('div');
+      if (lap.type === 'pause') {
+        row.className = 'lap-row pause-row';
+        row.innerHTML = `
+          <div class="lap-dot" style="background:#ffc46b"></div>
+          <span class="lap-task">⏸ paused</span>
+          <span class="lap-split">at ${fmtTime(lap.total, false)}</span>
+          <span class="lap-time">${fmtTime(lap.pauseDur, false)}</span>
+        `;
+      } else {
+        const col = lapColors[colIdx % lapColors.length];
+        colIdx--;
+        row.className = 'lap-row';
+        row.innerHTML = `
+          <div class="lap-dot" style="background:${col}"></div>
+          <span class="lap-task">${escapeHtml(lap.taskText)}</span>
+          <span class="lap-time">+${fmtTime(lap.split, false)}</span>
+          <span class="lap-split">${fmtTime(lap.total, false)}</span>
+        `;
+      }
+      el.appendChild(row);
+    });
+  }
+
+  /* ═══════════════════════════════════════════
+     SMART INPUT — single vs bulk
+  ═══════════════════════════════════════════ */
+  let isBulkMode = false;
+
+  function checkInputMode() {
+    const val = dom.taskInput.value;
+    if (val.includes('\n')) switchToBulk(val);
+  }
+
+  function handleInputKey(e) {
+    const inp = dom.taskInput;
+
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const text = inp.value.trim();
+      if (text) {
+        // Text exists — switch to bulk: text on line 1, indented cursor on line 2
+        switchToBulk(text + '\n\t');
+      } else {
+        // Empty input — just indent so next thing typed is a subtask
+        inp.value = '\t';
+      }
+      return;
+    }
+
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      // If indented, add as subtask and keep indent ready for next subtask
+      if (inp.value.startsWith('\t')) {
+        addTask();
+        inp.value = '\t';
+      } else {
+        addTask();
+      }
+      return;
+    }
+
+    if (e.key === 'Enter' && e.shiftKey) {
+      e.preventDefault();
+      const val = inp.value.trim();
+      // Switch to bulk with current text as first line, cursor on plain new line
+      switchToBulk(val ? val + '\n' : '');
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      // Remove indent if present
+      if (inp.value.startsWith('\t')) {
+        inp.value = inp.value.trimStart();
+      }
+    }
+  }
+
+  function handleBulkKey(e) {
+    const bulk = dom.bulkInput;
+
+    if (e.key === 'Enter' && e.ctrlKey) {
+      e.preventDefault();
+      addTask();
+      return;
+    }
+
+    // Enter — if current line is indented, keep indent on next line (subtask flow)
+    if (e.key === 'Enter' && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault();
+      const start = bulk.selectionStart;
+      const lineStart = bulk.value.lastIndexOf('\n', start - 1) + 1;
+      const currentLine = bulk.value.slice(lineStart, start);
+      const isIndented = currentLine.startsWith('\t') || currentLine.startsWith('  ');
+      const indent = isIndented ? '\t' : '';
+      bulk.value = bulk.value.slice(0, start) + '\n' + indent + bulk.value.slice(bulk.selectionEnd);
+      const newPos = start + 1 + indent.length;
+      bulk.selectionStart = bulk.selectionEnd = newPos;
+      return;
+    }
+
+    // Shift+Enter — always plain newline (exit subtask indent)
+    if (e.key === 'Enter' && e.shiftKey) {
+      e.preventDefault();
+      const start = bulk.selectionStart;
+      bulk.value = bulk.value.slice(0, start) + '\n' + bulk.value.slice(bulk.selectionEnd);
+      bulk.selectionStart = bulk.selectionEnd = start + 1;
+      return;
+    }
+
+    // Tab — indent current line (one level max)
+    if (e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      const start = bulk.selectionStart;
+      const lineStart = bulk.value.lastIndexOf('\n', start - 1) + 1;
+      const lineEnd = bulk.value.indexOf('\n', lineStart);
+      const lineEndAbs = lineEnd === -1 ? bulk.value.length : lineEnd;
+      const currentLine = bulk.value.slice(lineStart, lineEndAbs);
+      if (!currentLine.startsWith('\t') && !currentLine.startsWith('  ')) {
+        bulk.value = bulk.value.slice(0, lineStart) + '\t' + bulk.value.slice(lineStart);
+        bulk.selectionStart = bulk.selectionEnd = start + 1;
+      }
+      return;
+    }
+
+    // Shift+Tab — remove indent
+    if (e.key === 'Tab' && e.shiftKey) {
+      e.preventDefault();
+      const start = bulk.selectionStart;
+      const lineStart = bulk.value.lastIndexOf('\n', start - 1) + 1;
+      const currentLine = bulk.value.slice(lineStart);
+      if (currentLine.startsWith('\t')) {
+        bulk.value = bulk.value.slice(0, lineStart) + bulk.value.slice(lineStart + 1);
+        bulk.selectionStart = bulk.selectionEnd = Math.max(lineStart, start - 1);
+      } else if (currentLine.startsWith('  ')) {
+        bulk.value = bulk.value.slice(0, lineStart) + bulk.value.slice(lineStart + 2);
+        bulk.selectionStart = bulk.selectionEnd = Math.max(lineStart, start - 2);
+      }
+      return;
+    }
+
+    if (e.key === 'Backspace') {
+      setTimeout(() => {
+        if (!bulk.value.includes('\n') && bulk.value.split('\n').length <= 1) {
+          switchToSingle(bulk.value.trimStart());
+        } else {
+          growBulk();
+        }
+      }, 10);
+      return;
+    }
+    requestAnimationFrame(growBulk);
+  }
+
+  function growBulk() {
+    const bulk = dom.bulkInput;
+    if (!bulk || bulk.style.display === 'none') return;
+    bulk.style.height = 'auto';
+    bulk.style.height = Math.min(bulk.scrollHeight, 320) + 'px';
+  }
+
+  function switchToBulk(existingVal) {
+    isBulkMode = true;
+    dom.taskInput.style.display  = 'none';
+    const bulk = dom.bulkInput;
+    bulk.style.display = '';
+    dom.bulkHint.style.display   = '';
+    const content = existingVal || '';
+    bulk.value = content;
+    bulk.focus();
+    bulk.selectionStart = bulk.selectionEnd = content.length;
+    requestAnimationFrame(growBulk);
+  }
+
+  function switchToSingle(existingVal) {
+    isBulkMode = false;
+    dom.bulkInput.style.display  = 'none';
+    dom.bulkHint.style.display   = 'none';
+    const inp = dom.taskInput;
+    inp.style.display = '';
+    inp.value = existingVal || '';
+    inp.focus();
+  }
+
+  function addTask() {
+    const wasEmpty = tasks.length === 0;
+    if (!isBulkMode) {
+      const input = dom.taskInput;
+      const raw   = input.value;
+      const text  = raw.trim();
+      if (text.includes('\n')) { switchToBulk(text); return; }
+      if (!text) { input.focus(); return; }
+      // Tab-indent → add as subtask of last incomplete task
+      if (raw.startsWith('\t') || raw.startsWith('  ')) {
+        const parent = [...tasks].reverse().find(t => !t.done);
+        if (parent) {
+          if (!parent.subtasks) parent.subtasks = [];
+          parent.subtasks.push({ id: taskIdCounter++, text, done: false });
+          input.value = '';
+          input.focus();
+          renderTasks();
+          updateProgress();
+          return;
+        }
+      }
+      tasks.push({ id: taskIdCounter++, text, done: false, origIdx: taskIdCounter, subtasks: [] });
+      input.value = '';
+      input.focus();
+    } else {
+      const bulk  = dom.bulkInput;
+      const lines = bulk.value.split('\n').map(l => l.trimEnd()).filter(l => l.trim());
+      if (!lines.length) { bulk.focus(); return; }
+      lines.forEach(line => {
+        const text = line.trim();
+        // Tab-indented line → subtask of last task
+        if ((line.startsWith('\t') || line.startsWith('  ')) && tasks.length > 0) {
+          const parent = tasks[tasks.length - 1];
+          if (!parent.subtasks) parent.subtasks = [];
+          parent.subtasks.push({ id: taskIdCounter++, text, done: false });
+        } else {
+          tasks.push({ id: taskIdCounter++, text, done: false, origIdx: taskIdCounter, subtasks: [] });
+        }
+      });
+      bulk.value = '';
+      switchToSingle('');
+    }
+    renderTasks();
+    updateProgress();
+    saveState();
+    if (wasEmpty && tasks.length > 0 && !swRunning) swStart();
+  }
+
+  /* ═══════════════════════════════════════════
+     TASKS
+  ═══════════════════════════════════════════ */
+  function toggleTask(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    task.done = !task.done;
+    // Checking parent → check all subtasks
+    if (task.done && task.subtasks && task.subtasks.length > 0) {
+      task.subtasks.forEach(s => { s.done = true; });
+    }
+    // Unchecking parent → uncheck all subtasks
+    if (!task.done && task.subtasks && task.subtasks.length > 0) {
+      task.subtasks.forEach(s => { s.done = false; });
+    }
+    if (task.done) swRecordLap(task.text);
+    renderTasks();
+    updateProgress(task.done);
+    saveState();
+  }
+
+  function removeTask(id) {
+    const task = tasks.find(t => t.id === id);
+    const subCount = task && task.subtasks ? task.subtasks.length : 0;
+    if (subCount > 0) {
+      if (!confirm(`Remove "${task.text}" and its ${subCount} subtask${subCount !== 1 ? 's' : ''}?`)) return;
+    }
+    cancelSubtaskAdd();
+    tasks = tasks.filter(t => t.id !== id);
+    renderTasks();
+    updateProgress();
+    saveState();
+  }
+
+  /* ── Subtask helpers ── */
+  function toggleSubtask(parentId, subId) {
+    const parent = tasks.find(t => t.id === parentId);
+    if (!parent || !parent.subtasks) return;
+    const sub = parent.subtasks.find(s => s.id === subId);
+    if (!sub) return;
+    sub.done = !sub.done;
+    // Auto-complete parent when all subtasks done
+    const allDone = parent.subtasks.every(s => s.done);
+    if (allDone && !parent.done) {
+      parent.done = true;
+      swRecordLap(parent.text);
+      renderTasks();
+      updateProgress(true);
+      saveState();
+      return;
+    }
+    // Auto-uncomplete parent if a subtask is unchecked
+    if (!sub.done && parent.done) {
+      parent.done = false;
+    }
+    // Record lap for subtask completion
+    if (sub.done) swRecordLap(parent.text + ' › ' + sub.text);
+    renderTasks();
+    updateProgress(false);
+    saveState();
+  }
+
+  function removeSubtask(parentId, subId) {
+    const parent = tasks.find(t => t.id === parentId);
+    if (!parent) return;
+    parent.subtasks = (parent.subtasks || []).filter(s => s.id !== subId);
+    renderTasks();
+    updateProgress();
+    saveState();
+  }
+
+  // Show inline subtask add row under a task
+  function showSubtaskAdd(parentId) {
+    // Remove any existing add row
+    document.querySelectorAll('.subtask-add-row').forEach(el => el.remove());
+    const taskEl = document.querySelector(`.task-item[data-id="${parentId}"]`);
+    if (!taskEl) return;
+    const row = document.createElement('div');
+    row.className = 'subtask-add-row';
+    row.dataset.parentId = parentId;
+    row.innerHTML = `
+      <input class="subtask-add-input" type="text"
+             placeholder="Add subtask…" maxlength="120"
+             id="subtaskInput_${parentId}">
+      <button class="subtask-add-btn"
+              onclick="commitSubtaskAdd(${parentId})">Add</button>
+      <button class="subtask-cancel-btn"
+              onclick="cancelSubtaskAdd()">✕</button>
+    `;
+    // Insert right after the task item
+    taskEl.insertAdjacentElement('afterend', row);
+    const inp = document.getElementById('subtaskInput_' + parentId);
+    inp.focus();
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); commitSubtaskAdd(parentId); }
+      if (e.key === 'Escape') { e.preventDefault(); cancelSubtaskAdd(); }
+    });
+  }
+
+  function commitSubtaskAdd(parentId) {
+    const inp = document.getElementById('subtaskInput_' + parentId);
+    if (!inp) return;
+    const text = inp.value.trim();
+    if (!text) { inp.focus(); return; }
+    const parent = tasks.find(t => t.id === parentId);
+    if (!parent) return;
+    if (!parent.subtasks) parent.subtasks = [];
+    parent.subtasks.push({ id: taskIdCounter++, text, done: false });
+    inp.value = '';
+    inp.focus();
+    renderTasks();
+    updateProgress();
+    saveState();
+    showSubtaskAdd(parentId);
+  }
+
+  function cancelSubtaskAdd() {
+    document.querySelectorAll('.subtask-add-row').forEach(el => el.remove());
+  }
+
+  function startSubEdit(parentId, subId) {
+    // Close any other subtask edits
+    document.querySelectorAll('.subtask-item.editing').forEach(el => el.classList.remove('editing'));
+    const subEl = document.querySelector(`.subtask-item[data-sub-id="${subId}"]`);
+    if (!subEl) return;
+    subEl.classList.add('editing');
+    const inp = subEl.querySelector('.subtask-edit-input');
+    if (inp) { inp.focus(); inp.select(); }
+  }
+
+  function saveSubEdit(parentId, subId) {
+    const subEl = document.querySelector(`.subtask-item[data-sub-id="${subId}"]`);
+    if (!subEl) return;
+    const inp = subEl.querySelector('.subtask-edit-input');
+    const text = inp ? inp.value.trim() : '';
+    if (!text) { subEl.classList.remove('editing'); return; }
+    const parent = tasks.find(t => t.id === parentId);
+    if (!parent) return;
+    const sub = (parent.subtasks || []).find(s => s.id === subId);
+    if (!sub) return;
+    sub.text = text;
+    renderTasks();
+    saveState();
+  }
+
+  function handleSubEditKey(e, parentId, subId) {
+    if (e.key === 'Enter')  { e.preventDefault(); saveSubEdit(parentId, subId); }
+    if (e.key === 'Escape') { e.preventDefault(); renderTasks(); }
+  }
+
+  let selectedIds = new Set();
+
+  function renderTasks() {
+    const list = dom.tasksList;
+    list.innerHTML = '';
+    if (tasks.length === 0) {
+      list.innerHTML = `<div class="empty-state"><span class="icon">📋</span>No tasks yet — add one above to get rolling.</div>`;
+      updateBulkBar();
+      return;
+    }
+    const sorted = [...tasks].sort((a, b) => {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      return a.origIdx - b.origIdx;
+    });
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    sorted.forEach((task, i) => {
+      const subs = task.subtasks || [];
+      const subDone  = subs.filter(s => s.done).length;
+      const subTotal = subs.length;
+      const hasSubs  = subTotal > 0;
+
+      // ── Parent task wrapper (card + subtasks together) ──
+      const wrapper = document.createElement('div');
+      wrapper.className = 'task-wrapper';
+      wrapper.style.cssText = 'display:flex;flex-direction:column;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(61,142,248,0.08);border:1.5px solid rgba(124,77,255,0.08);animation:slideIn 0.42s cubic-bezier(.34,1.56,.64,1);';
+
+      const el = document.createElement('div');
+      const isSel = selectedIds.has(task.id);
+      el.className = 'task-item' + (task.done ? ' done' : '') + (isSel ? ' selecting' : '');
+      // Remove individual border/shadow — wrapper handles it
+      el.style.cssText = 'border:none;box-shadow:none;border-radius:0;animation:none;border-left:4px solid transparent;';
+      el.dataset.id = task.id;
+
+      // Apply border-left colour via nth-child equivalent
+      const colours = ['var(--blue)','var(--pink)','var(--teal)','var(--gold)','var(--violet)'];
+      el.style.borderLeftColor = task.done ? 'var(--green)' : colours[i % colours.length];
+
+      // Elapsed badge
+      const lap = laps.find(l => l.type !== 'pause' && l.taskText === task.text);
+      const elapsedBadge = (task.done && lap)
+        ? `<span class="task-elapsed">⏱ ${fmtTime(lap.split, false)}</span>`
+        : '';
+
+      // Mini subtask progress bar
+      const miniBar = hasSubs ? `
+        <div class="subtask-progress-wrap">
+          <div class="subtask-mini-bar">
+            <div class="subtask-mini-fill" style="width:${subTotal > 0 ? Math.round(subDone/subTotal*100) : 0}%"></div>
+          </div>
+          <span class="subtask-mini-label">${subDone}/${subTotal}</span>
+        </div>` : '';
+
+      el.innerHTML = `
+        <span class="drag-handle" title="Drag to reorder">⠿</span>
+        <input type="checkbox" class="task-cb" ${isSel ? 'checked' : ''} onchange="toggleSelect(${task.id}, this.checked)" title="Select">
+        <div class="task-check" onclick="toggleTask(${task.id})">${task.done ? '✓' : ''}</div>
+        <div class="task-text-wrap">
+          <span class="task-text">${escapeHtml(task.text)}</span>
+          ${miniBar}
+        </div>
+        <input class="task-edit-input" type="text" value="${escapeHtml(task.text)}"
+               onkeydown="handleEditKey(event, ${task.id})" maxlength="120">
+        ${elapsedBadge}
+        <button class="btn-subtask-add" onclick="showSubtaskAdd(${task.id})" title="Add subtask">⊕</button>
+        <button class="btn-edit"   onclick="startEdit(${task.id})"  title="Edit">✎</button>
+        <button class="btn-save"   onclick="saveEdit(${task.id})"   title="Save">Save</button>
+        <button class="btn-remove" onclick="removeTask(${task.id})" title="Remove">✕</button>
+      `;
+
+      if (!task.done && !isTouch) {
+        el.draggable = true;
+        el.addEventListener('dragstart', onDragStart);
+        el.addEventListener('dragend',   onDragEnd);
+        el.addEventListener('dragover',  onDragOver);
+        el.addEventListener('drop',      onDrop);
+        el.addEventListener('dragleave', onDragLeave);
+      }
+
+      wrapper.appendChild(el);
+
+      // ── Subtask rows ──
+      subs.forEach(sub => {
+        const subEl = document.createElement('div');
+        subEl.className = 'subtask-item' + (sub.done ? ' done' : '');
+        const subLap = laps.find(l => l.type !== 'pause' && l.taskText === task.text + ' › ' + sub.text);
+        const subElapsed = (sub.done && subLap)
+          ? `<span class="subtask-elapsed">⏱ ${fmtTime(subLap.split, false)}</span>`
+          : '';
+        subEl.dataset.subId = sub.id;
+        subEl.dataset.parentId = task.id;
+        subEl.innerHTML = `
+          <div class="subtask-check" onclick="toggleSubtask(${task.id}, ${sub.id})">${sub.done ? '✓' : ''}</div>
+          <span class="subtask-text">${escapeHtml(sub.text)}</span>
+          <input class="subtask-edit-input" type="text" value="${escapeHtml(sub.text)}"
+                 maxlength="120"
+                 onkeydown="handleSubEditKey(event,${task.id},${sub.id})">
+          ${subElapsed}
+          <button class="btn-subtask-edit" onclick="startSubEdit(${task.id},${sub.id})" title="Edit">✎</button>
+          <button class="btn-subtask-save" onclick="saveSubEdit(${task.id},${sub.id})" title="Save">Save</button>
+          <button class="btn-subtask-remove" onclick="removeSubtask(${task.id}, ${sub.id})" title="Remove">✕</button>
+        `;
+        wrapper.appendChild(subEl);
+      });
+
+      list.appendChild(wrapper);
+    });
+    updateBulkBar();
+    // saveState() is called explicitly at data-change sites, not here
+  }
+
+  function toggleSelect(id, checked) {
+    if (checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+    updateBulkBar();
+  }
+
+  function updateBulkBar() {
+    const bar = dom.bulkActions;
+    const cnt = dom.bulkCount;
+    const allDone = tasks.length > 0 && tasks.every(t => {
+      if (!t.done) return false;
+      const subs = t.subtasks || [];
+      return subs.every(s => s.done);
+    });
+    bar.classList.toggle('visible', selectedIds.size > 0 || allDone);
+    cnt.innerHTML = `<strong>${selectedIds.size}</strong> selected`;
+  }
+
+  function bulkDeleteSelected() {
+    if (selectedIds.size === 0) return;
+    tasks = tasks.filter(t => !selectedIds.has(t.id));
+    selectedIds.clear();
+    renderTasks();
+    updateProgress();
+    saveState();
+  }
+
+  function bulkDeleteDone() {
+    tasks = tasks.filter(t => !t.done);
+    selectedIds = new Set([...selectedIds].filter(id => tasks.find(t => t.id === id)));
+    renderTasks();
+    updateProgress();
+    saveState();
+  }
+
+  function bulkDeleteAll() {
+    const doneTasks = tasks.filter(t => t.done);
+    if (doneTasks.length > 0) {
+      showSessionSummary();
+    } else {
+      confirmClearAll();
+    }
+  }
+
+  function confirmClearAll() {
+    closeSummary();
+    tasks = [];
+    selectedIds.clear();
+    renderTasks();
+    updateProgress();
+    swReset();
+  }
+
+  /* ── Inline edit ── */
+  function startEdit(id) {
+    // Close any other open edits first
+    document.querySelectorAll('.task-item.editing').forEach(el => {
+      const otherId = parseInt(el.dataset.taskId);
+      if (!isNaN(otherId)) cancelEdit(otherId, el);
+    });
+    const items = document.querySelectorAll('.task-item');
+    items.forEach(el => {
+      const inp = el.querySelector('.task-edit-input');
+      if (!inp) return;
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      // find the right item by checking its save button
+      const saveBtn = el.querySelector('.btn-save');
+      if (saveBtn && saveBtn.getAttribute('onclick').includes(`saveEdit(${id})`)) {
+        el.classList.add('editing');
+        el.dataset.taskId = id;
+        inp.value = task.text;
+        inp.focus();
+        inp.select();
+      }
+    });
+  }
+
+  function saveEdit(id) {
+    const el = document.querySelector(`.task-item .btn-save[onclick="saveEdit(${id})"]`)?.closest('.task-item');
+    if (!el) return;
+    const inp  = el.querySelector('.task-edit-input');
+    const text = inp ? inp.value.trim() : '';
+    if (!text) { el.classList.remove('editing'); return; }
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    const wasAllDone = tasks.length > 0 && tasks.every(t => t.done);
+    task.text = text;
+    task.done = false;
+    if (wasAllDone) swStart();
+    renderTasks();
+    updateProgress();
+    saveState();
+  }
+
+  function cancelEdit(id, el) {
+    if (el) el.classList.remove('editing');
+  }
+
+  function handleEditKey(e, id) {
+    if (e.key === 'Enter')  { e.preventDefault(); saveEdit(id); }
+    if (e.key === 'Escape') { e.preventDefault(); renderTasks(); }
+  }
+
+  function updateProgress(justCompleted = false) {
+    const total = tasks.length;
+    if (total === 0) {
+      dom.barFill.style.width     = '0%';
+      dom.pctText.textContent      = '0%';
+      dom.progressSub.textContent = 'Add tasks to get started';
+      const bc = dom.barCount;
+      if (bc) bc.classList.remove('visible');
+      return;
+    }
+
+    // Weighted progress: each parent owns 1/total of bar.
+    // Subtasks divide that slice proportionally.
+    let weightedDone = 0;
+    tasks.forEach(task => {
+      const subs = task.subtasks || [];
+      if (subs.length === 0) {
+        // No subtasks — whole slice on parent checkbox
+        if (task.done) weightedDone += 1;
+      } else {
+        // Subtasks divide the slice
+        const subDone = subs.filter(s => s.done).length;
+        weightedDone += subDone / subs.length;
+      }
+    });
+
+    const pct  = Math.round((weightedDone / total) * 100);
+    const done = tasks.filter(t => t.done).length;
+
+    dom.barFill.style.width     = pct + '%';
+    dom.pctText.textContent      = pct + '%';
+    dom.progressSub.textContent =
+      `${done} of ${total} task${total !== 1 ? 's' : ''} complete`;
+
+    const barCount = dom.barCount;
+    if (barCount) {
+      if (pct > 0) {
+        barCount.textContent = `${done}/${total}`;
+        barCount.classList.add('visible');
+      } else {
+        barCount.classList.remove('visible');
+      }
+    }
+
+    if (justCompleted && total > 0) {
+      done === total ? showFinalToast(total) : showCelebration(done, total);
+    }
+  }
+
+  /* ═══════════════════════════════════════════
+     TOAST MESSAGES
+  ═══════════════════════════════════════════ */
+  const celebrations = [
+    { emoji:"✅", title:"That's one down.",    msg:"The hardest part is starting — and you already did. Keep going." },
+    { emoji:"⚡", title:"Building momentum.",  msg:"Two done. You're not just checking boxes — you're proving you follow through." },
+    { emoji:"🎯", title:"Locked in.",          msg:"Three tasks handled. That kind of focus is rarer than people think." },
+    { emoji:"🔥", title:"On a streak.",        msg:"Four down. That's not luck — that's discipline showing up." },
+    { emoji:"💡", title:"Halfway there.",      msg:"Past the midpoint. The second half is where most people slow down. Not you." },
+    { emoji:"🚀", title:"Accelerating.",       msg:"Six tasks done and you're not slowing down. This is what productive looks like." },
+    { emoji:"🧠", title:"Dialed in.",          msg:"Seven deep and still going. That level of consistency is genuinely rare — own it." },
+    { emoji:"⚙️", title:"In full swing.",      msg:"Eight tasks handled. Whatever today looked like on paper, you're delivering." },
+    { emoji:"🎖️", title:"Almost there.",       msg:"One task left. You came this far — finish the job." },
+  ];
+  const extraMsgs = [
+    { emoji:"💪", title:"Still going.",        msg:"Most people stopped a while back. You haven't. That says everything." },
+    { emoji:"📈", title:"Stacking wins.",      msg:"Every completed task compounds. You're building something real." },
+    { emoji:"🎯", title:"Sharp.",              msg:"Consistent, deliberate execution. Not everyone has this." },
+    { emoji:"⚡", title:"Relentless.",         msg:"You keep showing up and finishing. That's genuinely impressive." },
+    { emoji:"🔑", title:"On it.",              msg:"Task after task. This is what getting things done looks like in practice." },
+  ];
+  const finalToast = {
+    emoji:"🏆", title:"Everything done.",
+    msg:"Every single task — planned, started, and finished. No loose ends, no half-measures, nothing pushed to tomorrow. That's a 100% completion rate. The list is clear, the work is done, and you earned it.",
+  };
+
+  let celToastTimer = null;
+
+  function showCelebration(done, total) {
+    const cel = done <= celebrations.length
+      ? celebrations[done - 1]
+      : extraMsgs[(done - celebrations.length - 1) % extraMsgs.length];
+
+    // Remove any existing corner toast immediately
+    const existing = document.querySelector('.cel-toast');
+    if (existing) existing.remove();
+    if (celToastTimer) clearTimeout(celToastTimer);
+
+    const el = document.createElement('div');
+    el.className = 'cel-toast';
+    el.innerHTML = `
+      <span class="ct-emoji">${cel.emoji}</span>
+      <div class="ct-body">
+        <div class="ct-title">${done} of ${total} done</div>
+        <div class="ct-msg">${cel.msg}</div>
+      </div>
+      <div class="ct-progress"></div>
+    `;
+    document.body.appendChild(el);
+
+    // Trigger show transition
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+
+    launchConfetti(50);
+
+    // Auto-dismiss after 3.8 s
+    celToastTimer = setTimeout(() => {
+      el.classList.add('hide');
+      setTimeout(() => el.remove(), 300);
+    }, 3800);
+  }
+
+  function showFinalToast(total) {
+    // Auto-stop the stopwatch
+    if (swRunning) {
+      swElapsed += Date.now() - swStartTime;
+      swRunning  = false;
+      cancelAnimationFrame(swRaf);
+      dom.swStartBtn.textContent = 'Resume';
+      dom.swStartBtn.className   = 'sw-btn start';
+    }
+    // Use the actual stopwatch elapsed time, not wall-clock since page load
+    const sessionMs = swElapsed; // already stopped above
+    const elapsed = Math.round(sessionMs / 60000);
+    const timeStr = elapsed < 1 ? 'under a minute' : elapsed === 1 ? '1 min' : `${elapsed} min`;
+    const box = dom.toastBox;
+    box.classList.add('final');
+    dom.toastEmoji.textContent = finalToast.emoji;
+    dom.toastTitle.textContent = finalToast.title;
+    dom.toastMsg.textContent   = finalToast.msg;
+    const statsEl = dom.toastStats;
+    statsEl.style.display = 'flex';
+    statsEl.innerHTML = `
+      <div class="stat-pill"><span class="n">${total}</span><span class="l">Tasks done</span></div>
+      <div class="stat-pill"><span class="n">100%</span><span class="l">Complete</span></div>
+      <div class="stat-pill"><span class="n">${timeStr}</span><span class="l">Session</span></div>
+    `;
+    dom.dismissBtn.textContent = '🎉 Nailed it!';
+    dom.celebration.classList.add('active');
+    launchConfetti(200);
+  }
+
+  function dismissCelebration() {
+    dom.celebration.classList.remove('active');
+  }
+  function handleOverlayClick(e) {
+    if (e.target === dom.celebration) dismissCelebration();
+  }
+
+  /* ═══════════════════════════════════════════
+     CONFETTI
+  ═══════════════════════════════════════════ */
+  const confCanvas = document.getElementById('confettiCanvas');
+  const confCtx    = confCanvas.getContext('2d');
+  let pieces = [], confRaf;
+
+  function launchConfetti(count) {
+    if (reduceMotion) return; // respect system preference
+    confCanvas.width  = window.innerWidth;
+    confCanvas.height = window.innerHeight;
+    const colors = ['#00c9a7','#3d8ef8','#7c4dff','#00d68f','#ffb800','#f0509e','#ff6b4a','#b060ff'];
+    for (let i = 0; i < count; i++) {
+      pieces.push({
+        x: Math.random() * confCanvas.width,
+        y: -10 - Math.random() * 220,
+        w: 7 + Math.random() * 9, h: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.19,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 2 + Math.random() * 4, alpha: 1,
+      });
+    }
+    if (confRaf) cancelAnimationFrame(confRaf);
+    confTick();
+  }
+  function confTick() {
+    if (document.hidden) { confRaf = null; return; } // pause when tab hidden
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    pieces = pieces.filter(p => p.alpha > 0.04);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+      if (p.y > confCanvas.height * 0.7) p.alpha -= 0.021;
+      confCtx.save();
+      confCtx.globalAlpha = p.alpha;
+      confCtx.translate(p.x, p.y); confCtx.rotate(p.angle);
+      confCtx.fillStyle = p.color;
+      confCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      confCtx.restore();
+    });
+    if (pieces.length) confRaf = requestAnimationFrame(confTick);
+    else confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ═══════════════════════════════════════════
+     MOTIVATIONAL SIDEBAR MESSAGES
+  ═══════════════════════════════════════════ */
+  const motivMessages = [
+    "small steps still\nmove you forward",
+    "done is better\nthan perfect",
+    "one task at a time",
+    "you showed up.\nthat already counts.",
+    "momentum builds\nfrom moments like this",
+    "clarity comes\nfrom doing",
+    "the list is\ngetting shorter",
+    "focus is a\nform of strength",
+    "consistent beats\nbrilliant",
+    "every checkmark\nis a proof of will",
+    "you don't have to\nfeel ready to start",
+    "progress,\nnot perfection",
+    "the work you do today\ntalks to future you",
+    "trust the process",
+    "ship it.\niterate later.",
+    "deep work\ncreates real results",
+    "finishing things\nis a skill",
+    "clarity over\ncomplexity",
+    "the discipline\nis the reward",
+    "you are more capable\nthan yesterday",
+    "rest is part\nof the work",
+    "ruthless prioritisation\nbeats busy",
+    "do the hard thing\nfirst",
+    "slow is smooth.\nsmooth is fast.",
+    "less noise,\nmore signal",
+    "execution eats\nstrategy for breakfast",
+    "the gap between\nstart and done:\naction",
+    "no one remembers\nthe draft",
+    "shipped beats\nperfect",
+    "what gets tracked\ngets done",
+    "one more.\nthen one more.",
+    "energy follows\nattention",
+    "subtract before\nyou add",
+    "clarity is\na competitive edge",
+    "you're building\nthe habit right now",
+    "don't break\nthe chain",
+    "it compounds.\nkeep going.",
+    "the best time\nwas earlier.\nthe next best\nis now.",
+    "motion beats\nmeditation",
+    "this is what\ngetting things done\nlooks like",
+  ];
+
+  const motivEls = [$('motivMsg'), $('motivMsg2')];
+  let motivIdx = Math.floor(Math.random() * motivMessages.length);
+  let motivBusy = [false, false];
+
+  function showMotiv(slot) {
+    if (motivBusy[slot]) return;
+    if (document.hidden || reduceMotion) {
+      // Reschedule without showing — don't pile up while hidden
+      setTimeout(() => showMotiv(slot), 8000);
+      return;
+    }
+    motivBusy[slot] = true;
+    const el     = motivEls[slot];
+    const topPct = 12 + Math.random() * 68;
+    el.style.top = topPct + 'vh';
+    el.textContent = motivMessages[motivIdx % motivMessages.length];
+    motivIdx++;
+    el.classList.add('visible');
+    const hold = 5000 + Math.random() * 3000;
+    setTimeout(() => {
+      el.classList.remove('visible');
+      motivBusy[slot] = false;
+      const gap = 6000 + Math.random() * 7000;
+      setTimeout(() => showMotiv(slot), gap + 1600);
+    }, hold);
+  }
+
+  // Only run motivational messages on non-touch (desktop) screens
+  if (!window.matchMedia('(pointer: coarse)').matches && !reduceMotion) {
+    setTimeout(() => showMotiv(0), 3500);
+    setTimeout(() => showMotiv(1), 9000);
+  }
+
+
+
+  /* ═══════════════════════════════════════════
+     DRAG TO REORDER
+  ═══════════════════════════════════════════ */
+  let dragSrcId = null;
+  let dragScrollRaf = null;
+  let dragScrollDir = 0; // -1 up, 0 none, 1 down
+
+  function onDragStart(e) {
+    dragSrcId = parseInt(this.dataset.id);
+    this.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(dragSrcId));
+    startDragScroll();
+  }
+  function onDragEnd() {
+    this.classList.remove('dragging');
+    document.querySelectorAll('.task-item').forEach(el => el.classList.remove('drag-over'));
+    stopDragScroll();
+  }
+
+  // Auto-scroll when dragging near viewport edges
+  function startDragScroll() {
+    document.addEventListener('dragover', trackDragScroll);
+  }
+  function stopDragScroll() {
+    document.removeEventListener('dragover', trackDragScroll);
+    dragScrollDir = 0;
+    if (dragScrollRaf) { cancelAnimationFrame(dragScrollRaf); dragScrollRaf = null; }
+  }
+  function trackDragScroll(e) {
+    const zone = 80; // px from edge to start scrolling
+    const vh   = window.innerHeight;
+    if (e.clientY < zone)       dragScrollDir = -1;
+    else if (e.clientY > vh - zone) dragScrollDir = 1;
+    else                         dragScrollDir = 0;
+    if (dragScrollDir !== 0 && !dragScrollRaf) dragScrollLoop();
+  }
+  function dragScrollLoop() {
+    if (dragScrollDir === 0) { dragScrollRaf = null; return; }
+    window.scrollBy(0, dragScrollDir * 10);
+    dragScrollRaf = requestAnimationFrame(dragScrollLoop);
+  }
+  function onDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    document.querySelectorAll('.task-item').forEach(el => el.classList.remove('drag-over'));
+    this.classList.add('drag-over');
+  }
+  function onDragLeave() {
+    this.classList.remove('drag-over');
+  }
+  function onDrop(e) {
+    e.preventDefault();
+    this.classList.remove('drag-over');
+    const targetId = parseInt(this.dataset.id);
+    if (dragSrcId === null || dragSrcId === targetId) return;
+    const srcTask = tasks.find(t => t.id === dragSrcId);
+    const tgtTask = tasks.find(t => t.id === targetId);
+    if (!srcTask || !tgtTask || srcTask.done || tgtTask.done) return;
+    // Swap origIdx so sort order reflects the new position
+    [srcTask.origIdx, tgtTask.origIdx] = [tgtTask.origIdx, srcTask.origIdx];
+    dragSrcId = null;
+    renderTasks();
+  }
+
+  /* ═══════════════════════════════════════════
+     KEYBOARD SHORTCUT  /  or ⌘K → focus input
+  ═══════════════════════════════════════════ */
+  document.addEventListener('keydown', e => {
+    const tag = document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key === 'k')) {
+      e.preventDefault();
+      if (isBulkMode) {
+        dom.bulkInput.focus();
+      } else {
+        dom.taskInput.focus();
+      }
+      dom.addSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  /* ═══════════════════════════════════════════
+     SESSION SUMMARY
+  ═══════════════════════════════════════════ */
+  function showSessionSummary() {
+    const allLaps   = laps.filter(l => l.type !== 'pause');
+    const doneTasks = tasks.filter(t => t.done);
+    const total     = doneTasks.length;
+    const totalTime = swElapsed + (swRunning ? Date.now() - swStartTime : 0);
+
+    // Separate parent laps from subtask laps (subtask laps contain ' › ')
+    const parentLaps  = allLaps.filter(l => !l.taskText.includes(' › '));
+    const subtaskLaps = allLaps.filter(l =>  l.taskText.includes(' › '));
+
+    // fastest/slowest based on parent task laps only
+    let fastest = null, slowest = null;
+    parentLaps.forEach(l => {
+      if (!fastest || l.split < fastest.split) fastest = l;
+      if (!slowest || l.split > slowest.split) slowest = l;
+    });
+
+    const mins      = Math.round(totalTime / 60000);
+    const timeLabel = mins < 1 ? 'under a minute' : mins === 1 ? '1 min' : `${mins} min`;
+    const totalSubtasks = doneTasks.reduce((n, t) => n + (t.subtasks||[]).filter(s=>s.done).length, 0);
+    const subLabel = totalSubtasks > 0 ? ` · ${totalSubtasks} subtask${totalSubtasks !== 1 ? 's' : ''}` : '';
+    $('summarySub').textContent =
+      `${total} task${total !== 1 ? 's' : ''}${subLabel} completed · ${timeLabel} total`;
+
+    const avgMs = parentLaps.length
+      ? Math.round(parentLaps.reduce((s, l) => s + l.split, 0) / parentLaps.length)
+      : 0;
+
+    $('summaryGrid').innerHTML = `
+      <div class="summary-stat"><span class="sn">${total}</span><span class="sl">Tasks done</span></div>
+      <div class="summary-stat"><span class="sn">${timeLabel}</span><span class="sl">Total time</span></div>
+      <div class="summary-stat"><span class="sn">${fastest ? fmtTime(fastest.split, false) : '—'}</span><span class="sl">Fastest task</span></div>
+      <div class="summary-stat"><span class="sn">${avgMs ? fmtTime(avgMs, false) : '—'}</span><span class="sl">Avg per task</span></div>
+    `;
+
+    // Build task list — group subtask laps under their parent
+    const tl = $('summaryTaskList');
+    if (allLaps.length > 0) {
+      // For each done task, show parent lap + any subtask laps underneath
+      const rows = [];
+      doneTasks.forEach(task => {
+        const pLap = parentLaps.find(l => l.taskText === task.text);
+        const subs = subtaskLaps.filter(l => l.taskText.startsWith(task.text + ' › '));
+        const isFast = pLap && fastest && pLap === fastest;
+        const isSlow = pLap && slowest && pLap === slowest && parentLaps.length > 1;
+
+        if (pLap) {
+          rows.push(`<div class="summary-task-row">
+            <span class="summary-task-name">${escapeHtml(task.text)}</span>
+            <span class="summary-task-time${isFast ? ' fastest' : isSlow ? ' slowest' : ''}">
+              ${fmtTime(pLap.split, false)}${isFast ? ' ⚡' : isSlow ? ' 🐢' : ''}
+            </span>
+          </div>`);
+        } else if (subs.length > 0) {
+          // Parent completed via subtasks — no direct parent lap recorded
+          rows.push(`<div class="summary-task-row">
+            <span class="summary-task-name">${escapeHtml(task.text)}</span>
+            <span class="summary-task-time">${subs.length} subtask${subs.length !== 1 ? 's' : ''}</span>
+          </div>`);
+        }
+
+        // Subtask rows indented
+        subs.forEach(sl => {
+          const subName = sl.taskText.slice(task.text.length + 3); // strip "Parent › "
+          rows.push(`<div class="summary-task-row" style="padding-left:24px;opacity:0.8;">
+            <span class="summary-task-name" style="font-size:0.78rem;color:var(--text-mid)">↳ ${escapeHtml(subName)}</span>
+            <span class="summary-task-time" style="font-size:0.7rem">${fmtTime(sl.split, false)}</span>
+          </div>`);
+        });
+      });
+      tl.innerHTML = rows.join('');
+    } else {
+      tl.innerHTML = '<div style="color:var(--text-light);font-size:0.83rem;font-weight:700;text-align:center;padding:12px 0;">No lap data recorded.</div>';
+    }
+
+    $('summaryOverlay').classList.add('active');
+  }
+
+  function closeSummary() {
+    $('summaryOverlay').classList.remove('active');
+  }
+
+  function handleSummaryOverlayClick(e) {
+    if (e.target === $('summaryOverlay')) closeSummary();
+  }
+
+  /* ═══════════════════════════════════════════
+     LOCALSTORAGE PERSISTENCE
+  ═══════════════════════════════════════════ */
+  const STORAGE_KEY = 'progress-tracker-v1';
+  let _saveTimer = null;
+
+  function saveState() {
+    // Debounce: coalesce rapid saves into one write 300ms after last call
+    if (_saveTimer) clearTimeout(_saveTimer);
+    _saveTimer = setTimeout(() => {
+      _saveTimer = null;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          tasks,
+          taskIdCounter,
+          laps,
+          lapsOpen,
+          lastLapTime,
+          swElapsed: swElapsed + (swRunning ? Date.now() - swStartTime : 0),
+        }));
+      } catch(err) { /* storage full or private mode — fail silently */ }
+    }, 300);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const s       = JSON.parse(raw);
+      tasks         = (s.tasks || []).map(t => ({ subtasks: [], ...t }));
+      taskIdCounter = s.taskIdCounter || 0;
+      laps          = s.laps          || [];
+      lapsOpen      = s.lapsOpen      || false;
+      lastLapTime   = s.lastLapTime   || 0;
+      swElapsed     = s.swElapsed     || 0;
+      // sessionStart not restored — session time is read from swElapsed directly
+
+      // Restore stopwatch display
+      dom.swDisplay.innerHTML = fmtTime(swElapsed);
+      if (swElapsed > 0) {
+        dom.swStartBtn.textContent = 'Resume';
+      }
+      // Restore laps panel
+      if (lapsOpen) {
+        dom.lapsPanel.classList.add('open');
+        dom.swExpandBtn.textContent = 'Laps ▴';
+      }
+      renderLaps();
+      if (tasks.length > 0) {
+        renderTasks();
+        updateProgress();
+      }
+    } catch(err) { /* corrupt data — start fresh */ }
+  }
+
+  /* ═══════════════════════════════════════════
+     HELPERS
+  ═══════════════════════════════════════════ */
+  // Pre-compiled escape map — faster than 4 chained replace() calls
+  const _escMap = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+  const _escRe  = /[&<>"]/g;
+  function escapeHtml(s) {
+    return s.replace(_escRe, ch => _escMap[ch]);
+  }
+
+  let _resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (_resizeTimer) clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(() => {
+      confCanvas.width  = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+      _resizeTimer = null;
+    }, 150);
+  });
+
+
+  /* ── Pause/resume background animations when tab visibility changes ── */
+  let hasBeenVisible = !document.hidden; // true if page loaded in foreground
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      document.body.classList.add('page-hidden');
+      // Pause stopwatch display RAF (time keeps accumulating via Date.now() math)
+      if (swRunning) {
+        cancelAnimationFrame(swRaf);
+        swRaf = null;
+      }
+      // Pause confetti if running
+      if (confRaf) {
+        cancelAnimationFrame(confRaf);
+        confRaf = null;
+      }
+    } else {
+      hasBeenVisible = true;
+      document.body.classList.remove('page-hidden');
+      // Resume stopwatch display
+      if (swRunning && !swRaf) swTick();
+      // Resume confetti if pieces still in flight
+      if (pieces.length && !confRaf) confTick();
+    }
+  });
+  // Safety: never start hidden — remove class immediately if page loaded visible
+  if (!document.hidden) document.body.classList.remove('page-hidden');
+
+  // Initialise DOM cache then restore session
+  initDom();
+  loadState();
+</script>
+
+<!-- Session Summary Modal -->
+<div id="summaryOverlay" onclick="handleSummaryOverlayClick(event)">
+  <div class="summary-card" id="summaryCard">
+    <span class="summary-emoji">📊</span>
+    <div class="summary-title">Session Complete</div>
+    <div class="summary-sub" id="summarySub"></div>
+    <div class="summary-grid" id="summaryGrid"></div>
+    <div id="summaryTaskList" style="flex:1;overflow-y:auto;margin-bottom:0;padding-bottom:16px;"></div>
+    <div class="summary-btns">
+      <button class="summary-btn secondary" onclick="closeSummary()">Close</button>
+      <button class="summary-btn primary"   onclick="confirmClearAll()">Start fresh →</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
