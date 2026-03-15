@@ -2197,7 +2197,7 @@
   let pieces = [], confRaf;
 
   function launchConfetti(count) {
-    if (reduceMotion) return; // respect system preference
+    // Confetti always fires — it's a direct reward for completing a task
     confCanvas.width  = window.innerWidth;
     confCanvas.height = window.innerHeight;
     const colors = ['#00c9a7','#3d8ef8','#7c4dff','#00d68f','#ffb800','#f0509e','#ff6b4a','#b060ff'];
