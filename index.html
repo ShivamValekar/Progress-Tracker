@@ -24,6 +24,7 @@
       --card: #ffffff;
     }
 
+    html { overflow-x: hidden; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -33,9 +34,8 @@
       background-repeat: repeat;
       background-size: 320px 320px;
       min-height: 100vh;
-      padding: 72px 28px 140px;
+      padding: 72px 0 140px;
       position: relative;
-      overflow-x: hidden;
     }
 
     body::before, body::after {
@@ -207,17 +207,138 @@
     }
     .motiv-msg.visible { opacity: 0.32; }
 
-    .wrapper {
-      max-width: 700px;
+    /* ── 3-column layout ── */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas: "main";
+      gap: 24px;
+      max-width: 1240px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
+      align-items: start;
+      padding: 0 20px;
+    }
+    /* Wide: left-sidebar | main | right-sidebar */
+    @media (min-width: 1000px) {
+      .page-layout {
+        grid-template-columns: 260px minmax(0, 1fr) 260px;
+        grid-template-areas: "left main right";
+      }
+    }
+    /* Medium: main full width, sidebars below side by side */
+    @media (min-width: 600px) and (max-width: 999px) {
+      .page-layout {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "main main"
+          "left right";
+      }
+    }
+    .wrapper {
+      grid-area: main;
+      min-width: 0;
+    }
+    /* Shared sidebar styles */
+    .sidebar, .left-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 28px;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+    .left-sidebar  { grid-area: left; }
+    .sidebar       { grid-area: right; }
+    /* Mobile: single column, defined order */
+    @media (max-width: 599px) {
+      .left-sidebar, .sidebar { position: static; max-height: none; }
+      .wrapper      { order: 1; }
+      .left-sidebar { order: 2; }
+      .sidebar      { order: 3; }
+    }
+
+    /* ── Sidebar panels ── */
+    .sidebar-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1.5px solid rgba(124,77,255,0.08);
+      box-shadow: 0 4px 18px rgba(61,142,248,0.07);
+    }
+    .sidebar-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.66rem; font-weight: 800;
+      color: var(--text-light); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 11px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    /* Next task */
+    .next-task-empty {
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--text-light); font-style: italic;
+      text-align: center; padding: 6px 0;
+    }
+    .next-task-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border-radius: 12px;
+      background: linear-gradient(90deg,#f5f7ff,var(--card));
+      border: 1.5px solid rgba(124,77,255,0.1);
+    }
+    .next-task-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--purple); flex-shrink: 0; margin-top: 5px;
+    }
+    .next-task-text {
+      font-size: 0.87rem; font-weight: 700;
+      color: var(--text-dark); line-height: 1.4; flex: 1;
+    }
+    .next-task-badge {
+      font-size: 0.6rem; font-weight: 800;
+      font-family: 'Syne', sans-serif;
+      padding: 2px 6px; border-radius: 5px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .next-task-badge.p1 { background:#ffe0e3; color:#c0202e; }
+    .next-task-badge.p2 { background:#fff3cc; color:#9a6c00; }
+    .next-task-badge.p3 { background:#f0f2f8; color:#7a88a0; }
+    /* Notes */
+    .notes-textarea {
+      width: 100%; min-height: 140px; max-height: 300px;
+      border: 1.5px solid #e4e9f8; border-radius: 12px;
+      padding: 10px 12px; resize: vertical;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.86rem; font-weight: 600;
+      color: var(--text-dark); background: #f8f9ff;
+      outline: none; line-height: 1.55;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .notes-textarea:focus { border-color: var(--purple); background: white; }
+    .notes-textarea::placeholder { color: #b8c4d8; }
+    .notes-footer {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-top: 6px;
+    }
+    .notes-meta {
+      font-size: 0.59rem; font-weight: 800;
+      font-family: 'Syne', sans-serif;
+      color: var(--text-light); letter-spacing: 0.3px;
+    }
+    .notes-saved { color: var(--teal); opacity: 0; transition: opacity 0.4s; }
+    .notes-saved.show { opacity: 1; }
+    @media (prefers-color-scheme: dark) {
+      .sidebar-card { background: #181b29; border-color: rgba(124,77,255,0.15); }
+      .next-task-item { background: linear-gradient(90deg,#1e2135,#181b29); }
+      .notes-textarea { background: #1a1d2b; border-color: #2a2d42; color: #c8d0e8; }
+      .notes-textarea:focus { background: #1e2135; border-color: var(--purple); }
     }
 
     /* ── Header ── */
     .header {
       text-align: center;
-      margin-bottom: 60px;
+      margin-bottom: 32px;
     }
     .header .sparkle-row {
       font-size: 1.8rem;
@@ -298,7 +419,7 @@
       border-radius: 50px;
       background: linear-gradient(90deg, var(--teal), var(--blue), var(--purple), var(--pink));
       background-size: 300% 100%;
-      transition: width 0.7s cubic-bezier(.34,1.56,.64,1);
+      transition: width 0.65s cubic-bezier(.34,1.56,.64,1);
       width: 0%;
       position: relative;
       animation: shimmer 3s linear infinite;
@@ -564,8 +685,83 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
     .task-item:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(61,142,248,0.15); }
-    .task-item.done  { background: linear-gradient(90deg, #f0fff9, var(--card)); }
-    .task-item.done .task-text { text-decoration: line-through; color: #aab4c8; }
+    /* ── Normal done state — grey strikethrough ── */
+    .task-item.done  { background: linear-gradient(90deg, #f8f9ff, var(--card)); }
+    .task-item.done .task-text { text-decoration: line-through; color: #aab4c8; position: relative; }
+
+    /* ══ GOLDEN WASH ══════════════════════════
+       ::before shimmer on wrapper (task-item has
+       inline animation:none so can't animate it)
+    ═══════════════════════════════════════════ */
+    .task-wrapper.golden-flash {
+      position: relative;
+      border-color: rgba(255,184,0,0.55) !important;
+      box-shadow: 0 0 0 2px rgba(255,184,0,0.5),
+                  0 6px 28px rgba(255,184,0,0.22) !important;
+    }
+    .task-wrapper.golden-flash .task-item {
+      background: #f5a623 !important;
+    }
+    .task-wrapper.golden-flash::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      border-radius: inherit; pointer-events: none;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255,255,255,0.38) 50%,
+        transparent 80%
+      );
+      background-size: 250% 100%;
+      animation: goldShimmerSweep 1.8s ease-in-out infinite;
+    }
+    @keyframes goldShimmerSweep {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .task-wrapper.golden-flash .task-text {
+      color: #fff !important;
+      text-decoration: none !important;
+      position: relative; z-index: 2;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
+    .task-wrapper.golden-flash .task-text::after {
+      content: ''; position: absolute;
+      left: 0; top: 50%; z-index: 2;
+      height: 2.5px; width: 100%;
+      background: rgba(255,255,255,0.9);
+      transform: translateY(-50%);
+      clip-path: inset(0 100% 0 0);
+      animation: strikeGrow 0.32s ease-out 0.1s forwards;
+    }
+    @keyframes strikeGrow {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0% 0 0); }
+    }
+    .task-wrapper.golden-flash .task-check {
+      background: rgba(255,255,255,0.92) !important;
+      border-color: rgba(255,255,255,0.5) !important;
+      color: #c87800 !important; z-index: 2; position: relative;
+    }
+    .task-wrapper.golden-flash .task-elapsed,
+    .task-wrapper.golden-flash .xp-chip {
+      background: rgba(255,255,255,0.22) !important;
+      color: #fff !important; border-color: rgba(255,255,255,0.28) !important;
+      z-index: 2; position: relative;
+    }
+    .task-wrapper.golden-flash .priority-btn { opacity: 0.7; z-index: 2; position: relative; }
+    /* Fade back: transition border/shadow (gradients can't CSS-transition) */
+    .task-wrapper.golden-fade {
+      border-color: rgba(124,77,255,0.08) !important;
+      box-shadow: 0 4px 18px rgba(61,142,248,0.08) !important;
+      transition: border-color 1.2s ease, box-shadow 1.2s ease !important;
+    }
+    .task-wrapper.golden-fade .task-item { background: linear-gradient(90deg,#f8f9ff,var(--card)) !important; }
+    .task-wrapper.golden-fade .task-text {
+      color: #aab4c8 !important;
+      text-decoration: line-through !important;
+      text-shadow: none !important;
+    }
     .task-item.dragging  { opacity: 0.35; transform: scale(0.98); box-shadow: none !important; }
     .task-item.drag-over { box-shadow: 0 0 0 2.5px var(--blue), 0 8px 24px rgba(61,142,248,0.18) !important; transform: none !important; }
 
@@ -585,6 +781,32 @@
       background: #f0fff9; border-radius: 7px; padding: 3px 8px;
       border: 1px solid rgba(0,201,167,0.2); white-space: nowrap; flex-shrink: 0;
     }
+
+    /* ── Priority dots ── */
+    .priority-btn {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid transparent; cursor: pointer;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 0; background: #e4e9f8;
+      transition: transform 0.15s, background 0.15s;
+      touch-action: manipulation; outline: none;
+    }
+    .priority-btn:hover { transform: scale(1.2); }
+    .priority-btn[data-p="1"] { background: #ff4757; border-color: #ff4757; box-shadow: 0 0 0 3px rgba(255,71,87,0.2); }
+    .priority-btn[data-p="2"] { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,184,0,0.2); }
+    .priority-btn[data-p="3"] { background: #a0afc0; border-color: #a0afc0; }
+    .priority-btn[data-p="0"] { background: #e4e9f8; border-color: #d0d8e8; }
+    .task-item.done .priority-btn { opacity: 0.35; pointer-events: none; }
+    /* XP chip shown on task */
+    .xp-chip {
+      font-size: 0.6rem; font-weight: 800; font-family: 'Syne', sans-serif;
+      padding: 1px 5px; border-radius: 5px; letter-spacing: 0.4px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .xp-chip[data-p="1"] { background: #ffe0e3; color: #c0202e; }
+    .xp-chip[data-p="2"] { background: #fff3cc; color: #9a6c00; }
+    .xp-chip[data-p="3"] { background: #f0f2f8; color: #7a88a0; }
+    .xp-chip[data-p="0"] { display: none; }
 
     .task-item:nth-child(5n+1) { border-left-color: var(--blue); }
     .task-item:nth-child(5n+2) { border-left-color: var(--pink); }
@@ -608,6 +830,229 @@
     }
     .task-check:hover { border-color: var(--green); transform: scale(1.12); background: #f0fff9; }
     .task-item.done .task-check { background: var(--green); border-color: var(--green); }
+
+    /* ── Motivational quote (fires on task complete) ── */
+    .task-quote {
+      position: fixed;
+      z-index: 900;
+      pointer-events: none;
+      font-family: 'Nunito', sans-serif;
+      font-style: italic;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--purple);
+      opacity: 0;
+      max-width: 180px;
+      line-height: 1.6;
+      letter-spacing: 0.1px;
+      white-space: pre-line;
+      transition: opacity 1.4s ease;
+    }
+    .task-quote.show { opacity: 0.22; }
+    .task-quote.hide { opacity: 0; transition: opacity 2s ease; }
+    @media (prefers-color-scheme: dark) { .task-quote { color: #a0c4ff; } }
+    @media (max-width: 600px) {
+      .task-quote { font-size: 0.82rem; max-width: 130px; }
+    }
+
+    /* ── +1 score popup ── */
+    /* ── XP score popup (colour by priority) ── */
+    .score-pop {
+      position: fixed; pointer-events: none; z-index: 1003;
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+      animation: scoreFly 1s ease-out forwards; white-space: nowrap;
+    }
+    .score-pop.p1 { color: #ff4757; text-shadow: 0 2px 10px rgba(255,71,87,0.5); }
+    .score-pop.p2 { color: var(--gold); text-shadow: 0 2px 10px rgba(255,184,0,0.5); }
+    .score-pop.p3 { color: var(--teal); text-shadow: 0 2px 10px rgba(0,201,167,0.4); }
+    .score-pop.p0 { color: var(--purple); text-shadow: 0 2px 10px rgba(124,77,255,0.4); }
+    @keyframes scoreFly {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      25%  { opacity: 1; transform: translateY(-28px) scale(1.2); }
+      100% { opacity: 0; transform: translateY(-64px) scale(0.85); }
+    }
+
+    /* ── Screen shake on final completion ── */
+    @keyframes screenShake {
+      0%,100% { transform: translate(0,0) rotate(0); }
+      15%  { transform: translate(-4px, 2px) rotate(-0.4deg); }
+      30%  { transform: translate(4px, -2px) rotate(0.4deg); }
+      45%  { transform: translate(-3px, 3px) rotate(-0.2deg); }
+      60%  { transform: translate(3px, -1px) rotate(0.2deg); }
+      75%  { transform: translate(-2px, 2px) rotate(-0.1deg); }
+    }
+    body.shaking { animation: screenShake 0.5s ease-out; }
+
+    /* ── Achievement toast ── */
+    .achievement-toast {
+      position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+      z-index: 1004; pointer-events: none;
+      background: linear-gradient(135deg, #1a1d27, #252840);
+      border: 1.5px solid rgba(255,184,0,0.4);
+      border-radius: 16px; padding: 12px 20px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,184,0,0.15);
+      opacity: 0; transition: opacity 0.4s ease, transform 0.4s cubic-bezier(.34,1.56,.64,1);
+      min-width: 240px; max-width: 320px;
+    }
+    .achievement-toast.show {
+      opacity: 1; transform: translateX(-50%) translateY(0);
+    }
+    .achievement-toast .ach-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .achievement-toast .ach-body { flex: 1; }
+    .achievement-toast .ach-label {
+      font-size: 0.6rem; font-weight: 800; font-family: 'Syne', sans-serif;
+      color: var(--gold); letter-spacing: 1px; text-transform: uppercase;
+    }
+    .achievement-toast .ach-name {
+      font-size: 0.9rem; font-weight: 800; color: #fff;
+      font-family: 'Syne', sans-serif; margin-top: 1px;
+    }
+    .achievement-toast .ach-desc {
+      font-size: 0.72rem; font-weight: 700; color: #8892a8; margin-top: 2px;
+    }
+
+    /* ── Daily quest strip on level meter ── */
+    .daily-quest {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 8px; font-size: 0.65rem; font-weight: 800;
+      font-family: 'Syne', sans-serif; color: var(--text-light); letter-spacing: 0.3px;
+    }
+    .daily-quest-track {
+      flex: 1; height: 4px; background: #e4e9f8; border-radius: 4px; overflow: hidden;
+    }
+    .daily-quest-fill {
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      width: 0%; transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+    }
+    .daily-quest-label { white-space: nowrap; color: var(--teal); }
+    @media (prefers-color-scheme: dark) {
+      .daily-quest-track { background: #252836; }
+    }
+
+    /* ── Reset confirm modal ── */
+    #resetConfirm {
+      position: fixed; inset: 0; z-index: 1020;
+      background: rgba(10,12,20,0.7); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    #resetConfirm.active { opacity: 1; pointer-events: auto; }
+    .reset-card {
+      background: var(--card); border-radius: 20px; padding: 28px 28px 24px;
+      max-width: 320px; width: calc(100vw - 48px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      border: 1.5px solid rgba(124,77,255,0.1);
+      text-align: center; transform: scale(0.92);
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+    }
+    #resetConfirm.active .reset-card { transform: scale(1); }
+    .reset-card .rc-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .reset-card .rc-title {
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800;
+      color: var(--text-dark); margin-bottom: 8px;
+    }
+    .reset-card .rc-msg {
+      font-size: 0.82rem; font-weight: 700; color: var(--text-mid);
+      line-height: 1.5; margin-bottom: 20px;
+    }
+    .reset-card .rc-btns { display: flex; gap: 10px; }
+    .reset-card .rc-cancel {
+      flex: 1; padding: 10px; border-radius: 10px;
+      background: #f0f2f8; border: none; cursor: pointer;
+      font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 800;
+      color: var(--text-mid); transition: background 0.15s;
+    }
+    .reset-card .rc-cancel:hover { background: #e4e9f8; }
+    .reset-card .rc-confirm {
+      flex: 1; padding: 10px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--coral), #e8400a);
+      border: none; cursor: pointer;
+      font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 800;
+      color: white; transition: opacity 0.15s;
+    }
+    .reset-card .rc-confirm:hover { opacity: 0.88; }
+
+    /* ── Percentage number pop ── */
+    @keyframes pctPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.18); }
+      70%  { transform: scale(0.94); }
+      100% { transform: scale(1); }
+    }
+    .pct.popping { animation: pctPop 0.45s cubic-bezier(.34,1.56,.64,1); }
+
+    /* ── Progress bar ring pulse ── */
+    @keyframes ringPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(124,77,255,0.55); }
+      65%  { box-shadow: 0 0 0 12px rgba(124,77,255,0); }
+      100% { box-shadow: none; }
+    }
+    .bar-track.pulsing { animation: ringPulse 0.85s ease-out forwards; }
+
+    /* ── Final completion — page gold flash overlay ── */
+    #finalFlash {
+      position: fixed; inset: 0; z-index: 996;
+      pointer-events: none; opacity: 0;
+      background: radial-gradient(ellipse at 50% 40%,
+        rgba(255,184,0,0.18) 0%,
+        rgba(255,107,74,0.12) 40%,
+        transparent 70%);
+    }
+    @keyframes finalFlashAnim {
+      0%   { opacity: 0; }
+      15%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    #finalFlash.active { animation: finalFlashAnim 2.2s ease-out forwards; }
+
+    /* ── Check circle flash ── */
+    @keyframes checkFlash {
+      0%   { box-shadow: 0 0 0 0 rgba(0,214,143,0.7); transform: scale(1); }
+      50%  { box-shadow: 0 0 0 12px rgba(0,214,143,0); transform: scale(1.3); }
+      100% { box-shadow: none; transform: scale(1); }
+    }
+    .task-check.flashing { animation: checkFlash 0.55s ease-out forwards !important; }
+
+    /* ── Edge glow flash on task complete ── */
+    @keyframes edgeGlow {
+      0%   { opacity: 0; }
+      20%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    #edgeGlow {
+      position: fixed; inset: 0; z-index: 995;
+      pointer-events: none; opacity: 0;
+      background:
+        linear-gradient(to right,  rgba(0,201,167,0.22) 0%, transparent 12%),
+        linear-gradient(to left,   rgba(124,77,255,0.22) 0%, transparent 12%),
+        linear-gradient(to bottom, rgba(61,142,248,0.18) 0%, transparent 10%),
+        linear-gradient(to top,    rgba(240,80,158,0.18) 0%, transparent 10%);
+    }
+    #edgeGlow.flash { animation: edgeGlow 0.7s ease-out forwards; }
+
+    /* ── Particle dots spray from checkbox ── */
+    .particle {
+      position: fixed; pointer-events: none; z-index: 1004;
+      width: 6px; height: 6px; border-radius: 50%;
+      animation: particleFly var(--dur,0.7s) ease-out forwards;
+    }
+    @keyframes particleFly {
+      0%   { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx),var(--ty)) scale(0.15); }
+    }
+
+    /* ── Star canvas — behind everything ── */
+    #starCanvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+    /* ── Confetti canvas — above content ── */
+    #confCanvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 997;
+    }
 
     /* Hide edit/remove by default, reveal on hover */
     .task-item .btn-edit,
@@ -813,6 +1258,152 @@
     }
     .empty-state .icon { font-size: 2.8rem; display: block; margin-bottom: 14px; }
 
+    /* ── Level meter widget ── */
+    .level-meter {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 0; padding: 10px 16px;
+      background: rgba(255,255,255,0.7);
+      border: 1.5px solid rgba(124,77,255,0.1);
+      border-radius: 16px; backdrop-filter: blur(8px);
+      max-width: 340px;
+    }
+    .level-reset-btn {
+      background: none; border: 1.5px solid rgba(124,77,255,0.18);
+      border-radius: 8px; padding: 3px 7px; cursor: pointer;
+      font-size: 0.85rem; color: var(--text-light); flex-shrink: 0;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      touch-action: manipulation;
+    }
+    .level-reset-btn:hover { color: var(--coral); border-color: var(--coral); background: #fff2ee; }
+
+    .level-badge {
+      font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 800;
+      color: white; background: linear-gradient(135deg, var(--purple), var(--blue));
+      border-radius: 8px; padding: 3px 9px; white-space: nowrap; flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+    .level-xp-wrap { flex: 1; min-width: 0; }
+    .level-xp-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.62rem; font-weight: 800; color: var(--text-light);
+      font-family: 'Syne', sans-serif; margin-bottom: 4px; letter-spacing: 0.3px;
+    }
+    .level-xp-track {
+      height: 6px; background: #e4e9f8; border-radius: 6px; overflow: hidden;
+    }
+    .level-xp-fill {
+      height: 100%; border-radius: 6px;
+      background: linear-gradient(90deg, var(--purple), var(--blue), var(--teal));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+      width: 0%;
+      transition: width 0.7s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes levelUp {
+      0%   { transform: scale(1); }
+      30%  { transform: scale(1.25); filter: brightness(1.3); }
+      60%  { transform: scale(0.95); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .level-badge.leveling { animation: levelUp 0.6s cubic-bezier(.34,1.56,.64,1); }
+    @media (prefers-color-scheme: dark) {
+      .level-meter { background: rgba(26,29,39,0.8); border-color: rgba(124,77,255,0.2); }
+      .level-xp-track { background: #252836; }
+    }
+    @media (max-width: 600px) {
+      .level-meter { max-width: 100%; width: 100%; }
+    }
+
+
+    /* ── 7-day streak panel ── */
+    .streak-panel {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.7);
+      border: 1.5px solid rgba(124,77,255,0.1);
+      border-radius: 16px;
+      padding: 12px 16px;
+      max-width: 340px;
+      backdrop-filter: blur(8px);
+    }
+    .streak-month {
+      font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 800;
+      color: var(--text-light); letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .streak-dots {
+      display: flex; gap: 6px; align-items: flex-start;
+    }
+    .streak-dot-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      flex: 1;
+    }
+    .streak-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 800;
+      border: 2px solid #e4e9f8; background: #f8f9ff;
+      transition: transform 0.2s;
+    }
+    .streak-dot.done   { background: linear-gradient(135deg,#ff8c00,#ffb800); border-color: #ffb800; box-shadow: 0 2px 8px rgba(255,184,0,0.35); }
+    .streak-dot.missed { background: #f8f9ff; border-color: #e4e9f8; color: #d0d8e8; }
+    .streak-dot.today  { border-color: var(--purple); background: #f5f0ff; box-shadow: 0 0 0 3px rgba(124,77,255,0.15); }
+    .streak-dot-day {
+      font-size: 0.58rem; font-weight: 800; font-family: 'Syne', sans-serif;
+      color: var(--text-light); letter-spacing: 0.3px;
+    }
+    .streak-dot-day.today-label { color: var(--purple); }
+    .streak-total {
+      margin-top: 10px; font-size: 0.7rem; font-weight: 800;
+      font-family: 'Syne', sans-serif; color: var(--text-mid);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .streak-total .st-num { font-size: 1rem; color: var(--gold); }
+    @media (prefers-color-scheme: dark) {
+      .streak-panel { background: rgba(26,29,39,0.8); border-color: rgba(124,77,255,0.2); }
+      .streak-dot        { background: #1e2135; border-color: #2e3248; }
+      .streak-dot.missed { background: #1a1d27; border-color: #252836; }
+      .streak-dot.today  { background: #231e35; border-color: var(--purple); }
+    }
+    @media (max-width: 600px) {
+      .streak-panel { max-width: 100%; width: 100%; }
+      .streak-dot { width: 24px; height: 24px; font-size: 0.78rem; }
+    }
+
+    /* ── Level up toast ── */
+    .levelup-toast {
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%,-50%) scale(0.7);
+      z-index: 1010; pointer-events: none;
+      font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+      color: var(--gold); text-align: center;
+      text-shadow: 0 0 40px rgba(255,184,0,0.8), 0 4px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      animation: levelUpToast 2.4s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    .levelup-toast .sub {
+      display: block; font-size: 0.9rem; font-weight: 700;
+      color: var(--text-mid); text-shadow: none; margin-top: 4px;
+    }
+    @keyframes levelUpToast {
+      0%   { opacity: 0; transform: translate(-50%,-50%) scale(0.5); }
+      20%  { opacity: 1; transform: translate(-50%,-50%) scale(1.08); }
+      60%  { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%,-55%) scale(0.95); }
+    }
+
+    /* ── Session grade pill ── */
+    .grade-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 50%;
+      font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
+      flex-shrink: 0; margin-top: 2px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .grade-S { background: linear-gradient(135deg,#ffb800,#ff8c00); color: #fff; box-shadow: 0 4px 20px rgba(255,184,0,0.5); }
+    .grade-A { background: linear-gradient(135deg,#00c9a7,#3d8ef8); color: #fff; }
+    .grade-B { background: linear-gradient(135deg,#7c4dff,#3d8ef8); color: #fff; }
+    .grade-C { background: linear-gradient(135deg,#8a97ae,#aab4c8); color: #fff; }
+
     /* ── Non-blocking mid-task corner toast ── */
     .cel-toast {
       position: fixed;
@@ -840,6 +1431,49 @@
     .cel-toast .ct-msg {
       font-size: 0.88rem; font-weight: 700; color: var(--text-dark); line-height: 1.35;
     }
+    .cel-toast .ct-task {
+      font-size: 0.72rem; font-weight: 800;
+      color: var(--purple); margin-top: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 220px; font-family: 'Syne', sans-serif;
+      letter-spacing: 0.3px;
+    }
+    /* ── XP bar inside toast ── */
+    .cel-toast .ct-xp-wrap {
+      margin-top: 8px; display: flex; align-items: center; gap: 7px;
+    }
+    .cel-toast .ct-xp-label {
+      font-size: 0.62rem; font-weight: 800; color: var(--gold);
+      font-family: 'Syne', sans-serif; letter-spacing: 0.5px; white-space: nowrap;
+    }
+    .cel-toast .ct-xp-track {
+      flex: 1; height: 5px; background: #e8ecf8; border-radius: 5px; overflow: hidden;
+    }
+    .cel-toast .ct-xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #ffcc44);
+      border-radius: 5px;
+      width: 0%;
+      transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+    }
+    /* ── Combo badge ── */
+    .combo-badge {
+      position: fixed; bottom: 96px; right: 28px;
+      z-index: 1003; pointer-events: none;
+      font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(255,184,0,0.6), 0 2px 8px rgba(0,0,0,0.15);
+      opacity: 0;
+      animation: comboPop 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    @keyframes comboPop {
+      0%   { opacity: 0; transform: scale(0.5) translateY(10px); }
+      50%  { opacity: 1; transform: scale(1.2) translateY(-4px); }
+      70%  { transform: scale(0.95) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .combo-badge.fade { animation: comboFade 0.5s ease-out forwards; }
+    @keyframes comboFade { to { opacity: 0; transform: translateY(-12px) scale(0.9); } }
     .cel-toast .ct-progress {
       position: absolute; bottom: 0; left: 0; height: 3px;
       background: linear-gradient(90deg, var(--teal), var(--purple));
@@ -1189,10 +1823,15 @@
 </head>
 <body>
 
+<canvas id="starCanvas"></canvas>
+<canvas id="confCanvas"></canvas>
+
 <!-- Motivational messages (positioned by JS) -->
-<div class="motiv-msg" id="motivMsg"  style="right:28px;text-align:right;"></div>
+<div class="motiv-msg" id="motivMsg"  style="right:360px;text-align:right;"></div>
 <div class="motiv-msg" id="motivMsg2" style="left:28px; text-align:left;"></div>
 
+<div id="finalFlash"></div>
+<div id="edgeGlow"></div>
 <div id="celebration" onclick="handleOverlayClick(event)">
   <div class="toast" id="toastBox">
     <span class="big-emoji" id="toastEmoji">✅</span>
@@ -1200,6 +1839,52 @@
     <p id="toastMsg"></p>
     <div class="stats-mini" id="toastStats" style="display:none"></div>
     <button class="dismiss-btn" id="dismissBtn" onclick="dismissCelebration()">Keep going →</button>
+  </div>
+</div>
+
+<div class="page-layout">
+
+<!-- Left sidebar: XP level + streak -->
+<div class="left-sidebar">
+  <div class="level-meter" id="levelMeter">
+    <div class="level-badge" id="levelBadge">LVL 1</div>
+    <div class="level-xp-wrap">
+      <div class="level-xp-label">
+        <span id="levelXpCur">0 XP</span>
+        <span id="levelXpNext">100 XP to next</span>
+      </div>
+      <div class="level-xp-track">
+        <div class="level-xp-fill" id="levelXpFill"></div>
+      </div>
+      <div class="daily-quest" id="dailyQuest" style="display:none">
+        <span id="dailyQuestLabel">Daily: 0/5</span>
+        <div class="daily-quest-track">
+          <div class="daily-quest-fill" id="dailyQuestFill"></div>
+        </div>
+        <span class="daily-quest-label" id="dailyQuestBonus">+50 XP</span>
+      </div>
+    </div>
+    <button class="level-reset-btn" onclick="showResetConfirm()" title="Reset XP and level">↺</button>
+  </div>
+  <div class="streak-panel" id="streakPanel">
+    <div class="streak-month" id="streakMonth">March</div>
+    <div class="streak-dots" id="streakDots"></div>
+    <div class="streak-total" id="streakTotal">
+      <span class="st-num" id="streakCount">0</span>
+      <span>day streak</span>
+    </div>
+  </div>
+</div>
+
+<div id="resetConfirm" onclick="handleResetOverlay(event)">
+  <div class="reset-card">
+    <div class="rc-icon">⚠️</div>
+    <div class="rc-title">Reset your level?</div>
+    <div class="rc-msg">This will wipe all XP and return you to Level 1. Your tasks and session data are untouched.</div>
+    <div class="rc-btns">
+      <button class="rc-cancel" onclick="hideResetConfirm()">Cancel</button>
+      <button class="rc-confirm" onclick="confirmResetXp()">Reset</button>
+    </div>
   </div>
 </div>
 
@@ -1278,6 +1963,32 @@
   </div>
 </div>
 
+<!-- Right sidebar -->
+<div class="sidebar">
+  <div class="sidebar-card">
+    <div class="sidebar-title">
+      <span>⚡ Up next</span>
+    </div>
+    <div id="nextTaskContent">
+      <div class="next-task-empty">Add tasks to get started</div>
+    </div>
+  </div>
+  <div class="sidebar-card">
+    <div class="sidebar-title">
+      <span>📝 Notes</span>
+      <span class="notes-meta notes-saved" id="notesSaved">Saved ✓</span>
+    </div>
+    <textarea class="notes-textarea" id="notesArea"
+      placeholder="Jot down context, task descriptions, thoughts about your work…"
+      oninput="onNotesInput()" maxlength="2000"></textarea>
+    <div class="notes-footer">
+      <span class="notes-meta" id="notesChars">0 / 2000</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
 <script>
   /* ═══════════════════════════════════════════
      DATA
@@ -1286,6 +1997,8 @@
   let tasks        = [];
   let taskIdCounter = 0;
   let sessionStart  = Date.now();
+  let _lastCompletedText = null; // used to pass task name into toast
+  const _goldenIds = new Set(); // task IDs currently showing golden wash
 
   /* ── Cached DOM refs — resolved once, reused everywhere ── */
   const $ = id => document.getElementById(id);
@@ -1315,7 +2028,6 @@
     dom.toastMsg     = $('toastMsg');
     dom.toastStats   = $('toastStats');
     dom.dismissBtn   = $('dismissBtn');
-    dom.swDisplay    = $('swDisplay');
   }
 
   /* ═══════════════════════════════════════════
@@ -1688,9 +2400,22 @@
     if (!task.done && task.subtasks && task.subtasks.length > 0) {
       task.subtasks.forEach(s => { s.done = false; });
     }
-    if (task.done) swRecordLap(task.text);
+    if (task.done) {
+      _lastCompletedText = task.text;
+      swRecordLap(task.text);
+      celebrate(id);
+    }
     renderTasks();
     updateProgress(task.done);
+    saveState();
+  }
+
+  function cyclePriority(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task || task.done) return;
+    const cycle = { 0: 1, 1: 2, 2: 3, 3: 0 };
+    task.priority = cycle[task.priority || 0];
+    renderTasks();
     saveState();
   }
 
@@ -1718,7 +2443,9 @@
     const allDone = parent.subtasks.every(s => s.done);
     if (allDone && !parent.done) {
       parent.done = true;
+      _lastCompletedText = parent.text;
       swRecordLap(parent.text);
+      celebrate(parentId, true);   // all done — full golden wash
       renderTasks();
       updateProgress(true);
       saveState();
@@ -1728,8 +2455,12 @@
     if (!sub.done && parent.done) {
       parent.done = false;
     }
-    // Record lap for subtask completion
-    if (sub.done) swRecordLap(parent.text + ' › ' + sub.text);
+    // Record lap for subtask completion — no golden (parent not done yet)
+    if (sub.done) {
+      _lastCompletedText = sub.text;
+      swRecordLap(parent.text + ' › ' + sub.text);
+      celebrate(parentId, false);  // partial — no golden wash
+    }
     renderTasks();
     updateProgress(false);
     saveState();
@@ -1781,12 +2512,11 @@
     if (!parent) return;
     if (!parent.subtasks) parent.subtasks = [];
     parent.subtasks.push({ id: taskIdCounter++, text, done: false });
-    inp.value = '';
-    inp.focus();
-    renderTasks();
+    cancelSubtaskAdd();   // remove input row before rebuild
+    renderTasks();        // rebuilds wrapper (count changed → triggers in-place rebuild)
     updateProgress();
     saveState();
-    showSubtaskAdd(parentId);
+    showSubtaskAdd(parentId); // re-open on fresh DOM
   }
 
   function cancelSubtaskAdd() {
@@ -1825,111 +2555,219 @@
 
   let selectedIds = new Set();
 
+  // ── Build a single task wrapper element (used by renderTasks) ──
+  function _buildTaskWrapper(task, i, isTouch) {
+    const subs     = task.subtasks || [];
+    const subDone  = subs.filter(s => s.done).length;
+    const subTotal = subs.length;
+    const hasSubs  = subTotal > 0;
+    const isSel    = selectedIds.has(task.id);
+    const isGolden = _goldenIds.has(task.id);
+    const colours  = ['var(--blue)','var(--pink)','var(--teal)','var(--gold)','var(--violet)'];
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'task-wrapper' + (isGolden ? ' golden-flash' : '');
+    wrapper.style.cssText = 'display:flex;flex-direction:column;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(61,142,248,0.08);border:1.5px solid rgba(124,77,255,0.08);animation:slideIn 0.42s cubic-bezier(.34,1.56,.64,1);';
+    wrapper.dataset.taskId = task.id;
+
+    const el = document.createElement('div');
+    el.className = 'task-item' + (task.done ? ' done' : '') + (isSel ? ' selecting' : '');
+    el.style.cssText = 'border:none;box-shadow:none;border-radius:0;animation:none;border-left:4px solid transparent;';
+    el.dataset.id = task.id;
+    el.style.borderLeftColor = task.done ? 'var(--green)' : colours[i % colours.length];
+
+    const lap = laps.find(l => l.type !== 'pause' && l.taskText === task.text);
+    const elapsedBadge = (task.done && lap)
+      ? `<span class="task-elapsed">⏱ ${fmtTime(lap.split, false)}</span>` : '';
+
+    const miniBar = hasSubs ? `
+      <div class="subtask-progress-wrap">
+        <div class="subtask-mini-bar">
+          <div class="subtask-mini-fill" style="width:${Math.round(subDone/subTotal*100)}%"></div>
+        </div>
+        <span class="subtask-mini-label">${subDone}/${subTotal}</span>
+      </div>` : '';
+
+    el.innerHTML = `
+      <span class="drag-handle" title="Drag to reorder">⠿</span>
+      <input type="checkbox" class="task-cb" ${isSel ? 'checked' : ''} onchange="toggleSelect(${task.id}, this.checked)" title="Select">
+      <div class="task-check" onclick="toggleTask(${task.id})">${task.done ? '✓' : ''}</div>
+      <div class="task-text-wrap">
+        <span class="task-text">${escapeHtml(task.text)}</span>
+        ${miniBar}
+      </div>
+      <input class="task-edit-input" type="text" value="${escapeHtml(task.text)}"
+             onkeydown="handleEditKey(event, ${task.id})" maxlength="120">
+      ${elapsedBadge}
+      <button class="btn-subtask-add" onclick="showSubtaskAdd(${task.id})" title="Add subtask">⊕</button>
+      <button class="btn-edit"   onclick="startEdit(${task.id})"  title="Edit">✎</button>
+      <button class="btn-save"   onclick="saveEdit(${task.id})"   title="Save">Save</button>
+      <button class="btn-remove" onclick="removeTask(${task.id})" title="Remove">✕</button>
+      <button class="priority-btn" data-p="${task.priority||0}"
+              onclick="cyclePriority(${task.id})"
+              title="Set priority (cycles: none → high → medium → low)"></button>
+      ${task.priority ? `<span class="xp-chip" data-p="${task.priority}">${task.priority===1?'50 XP':task.priority===2?'20 XP':'10 XP'}</span>` : ''}
+    `;
+
+    if (!task.done && !isTouch) {
+      el.draggable = true;
+      el.addEventListener('dragstart', onDragStart);
+      el.addEventListener('dragend',   onDragEnd);
+      el.addEventListener('dragover',  onDragOver);
+      el.addEventListener('drop',      onDrop);
+      el.addEventListener('dragleave', onDragLeave);
+    }
+    wrapper.appendChild(el);
+
+    subs.forEach(sub => {
+      const subEl = document.createElement('div');
+      subEl.className = 'subtask-item' + (sub.done ? ' done' : '');
+      const subLap = laps.find(l => l.type !== 'pause' && l.taskText === task.text + ' › ' + sub.text);
+      const subElapsed = (sub.done && subLap)
+        ? `<span class="subtask-elapsed">⏱ ${fmtTime(subLap.split, false)}</span>` : '';
+      subEl.dataset.subId = sub.id;
+      subEl.dataset.parentId = task.id;
+      subEl.innerHTML = `
+        <div class="subtask-check" onclick="toggleSubtask(${task.id}, ${sub.id})">${sub.done ? '✓' : ''}</div>
+        <span class="subtask-text">${escapeHtml(sub.text)}</span>
+        <input class="subtask-edit-input" type="text" value="${escapeHtml(sub.text)}"
+               maxlength="120"
+               onkeydown="handleSubEditKey(event,${task.id},${sub.id})">
+        ${subElapsed}
+        <button class="btn-subtask-edit" onclick="startSubEdit(${task.id},${sub.id})" title="Edit">✎</button>
+        <button class="btn-subtask-save" onclick="saveSubEdit(${task.id},${sub.id})" title="Save">Save</button>
+        <button class="btn-subtask-remove" onclick="removeSubtask(${task.id}, ${sub.id})" title="Remove">✕</button>
+      `;
+      wrapper.appendChild(subEl);
+    });
+    return wrapper;
+  }
+
   function renderTasks() {
-    const list = dom.tasksList;
-    list.innerHTML = '';
+    const list    = dom.tasksList;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
     if (tasks.length === 0) {
       list.innerHTML = `<div class="empty-state"><span class="icon">📋</span>No tasks yet — add one above to get rolling.</div>`;
       updateBulkBar();
+      renderNextTask();
       return;
     }
+
     const sorted = [...tasks].sort((a, b) => {
       if (a.done !== b.done) return a.done ? 1 : -1;
       return a.origIdx - b.origIdx;
     });
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    sorted.forEach((task, i) => {
-      const subs = task.subtasks || [];
-      const subDone  = subs.filter(s => s.done).length;
-      const subTotal = subs.length;
-      const hasSubs  = subTotal > 0;
 
-      // ── Parent task wrapper (card + subtasks together) ──
-      const wrapper = document.createElement('div');
-      wrapper.className = 'task-wrapper';
-      wrapper.style.cssText = 'display:flex;flex-direction:column;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(61,142,248,0.08);border:1.5px solid rgba(124,77,255,0.08);animation:slideIn 0.42s cubic-bezier(.34,1.56,.64,1);';
-
-      const el = document.createElement('div');
-      const isSel = selectedIds.has(task.id);
-      el.className = 'task-item' + (task.done ? ' done' : '') + (isSel ? ' selecting' : '');
-      // Remove individual border/shadow — wrapper handles it
-      el.style.cssText = 'border:none;box-shadow:none;border-radius:0;animation:none;border-left:4px solid transparent;';
-      el.dataset.id = task.id;
-
-      // Apply border-left colour via nth-child equivalent
-      const colours = ['var(--blue)','var(--pink)','var(--teal)','var(--gold)','var(--violet)'];
-      el.style.borderLeftColor = task.done ? 'var(--green)' : colours[i % colours.length];
-
-      // Elapsed badge
-      const lap = laps.find(l => l.type !== 'pause' && l.taskText === task.text);
-      const elapsedBadge = (task.done && lap)
-        ? `<span class="task-elapsed">⏱ ${fmtTime(lap.split, false)}</span>`
-        : '';
-
-      // Mini subtask progress bar
-      const miniBar = hasSubs ? `
-        <div class="subtask-progress-wrap">
-          <div class="subtask-mini-bar">
-            <div class="subtask-mini-fill" style="width:${subTotal > 0 ? Math.round(subDone/subTotal*100) : 0}%"></div>
-          </div>
-          <span class="subtask-mini-label">${subDone}/${subTotal}</span>
-        </div>` : '';
-
-      el.innerHTML = `
-        <span class="drag-handle" title="Drag to reorder">⠿</span>
-        <input type="checkbox" class="task-cb" ${isSel ? 'checked' : ''} onchange="toggleSelect(${task.id}, this.checked)" title="Select">
-        <div class="task-check" onclick="toggleTask(${task.id})">${task.done ? '✓' : ''}</div>
-        <div class="task-text-wrap">
-          <span class="task-text">${escapeHtml(task.text)}</span>
-          ${miniBar}
-        </div>
-        <input class="task-edit-input" type="text" value="${escapeHtml(task.text)}"
-               onkeydown="handleEditKey(event, ${task.id})" maxlength="120">
-        ${elapsedBadge}
-        <button class="btn-subtask-add" onclick="showSubtaskAdd(${task.id})" title="Add subtask">⊕</button>
-        <button class="btn-edit"   onclick="startEdit(${task.id})"  title="Edit">✎</button>
-        <button class="btn-save"   onclick="saveEdit(${task.id})"   title="Save">Save</button>
-        <button class="btn-remove" onclick="removeTask(${task.id})" title="Remove">✕</button>
-      `;
-
-      if (!task.done && !isTouch) {
-        el.draggable = true;
-        el.addEventListener('dragstart', onDragStart);
-        el.addEventListener('dragend',   onDragEnd);
-        el.addEventListener('dragover',  onDragOver);
-        el.addEventListener('drop',      onDrop);
-        el.addEventListener('dragleave', onDragLeave);
-      }
-
-      wrapper.appendChild(el);
-
-      // ── Subtask rows ──
-      subs.forEach(sub => {
-        const subEl = document.createElement('div');
-        subEl.className = 'subtask-item' + (sub.done ? ' done' : '');
-        const subLap = laps.find(l => l.type !== 'pause' && l.taskText === task.text + ' › ' + sub.text);
-        const subElapsed = (sub.done && subLap)
-          ? `<span class="subtask-elapsed">⏱ ${fmtTime(subLap.split, false)}</span>`
-          : '';
-        subEl.dataset.subId = sub.id;
-        subEl.dataset.parentId = task.id;
-        subEl.innerHTML = `
-          <div class="subtask-check" onclick="toggleSubtask(${task.id}, ${sub.id})">${sub.done ? '✓' : ''}</div>
-          <span class="subtask-text">${escapeHtml(sub.text)}</span>
-          <input class="subtask-edit-input" type="text" value="${escapeHtml(sub.text)}"
-                 maxlength="120"
-                 onkeydown="handleSubEditKey(event,${task.id},${sub.id})">
-          ${subElapsed}
-          <button class="btn-subtask-edit" onclick="startSubEdit(${task.id},${sub.id})" title="Edit">✎</button>
-          <button class="btn-subtask-save" onclick="saveSubEdit(${task.id},${sub.id})" title="Save">Save</button>
-          <button class="btn-subtask-remove" onclick="removeSubtask(${task.id}, ${sub.id})" title="Remove">✕</button>
-        `;
-        wrapper.appendChild(subEl);
-      });
-
-      list.appendChild(wrapper);
+    // Build keyed map of existing wrappers by task id
+    const existing = new Map();
+    list.querySelectorAll('.task-wrapper[data-task-id]').forEach(w => {
+      existing.set(parseInt(w.dataset.taskId), w);
     });
+
+    // Determine if the order has changed (requires full rebuild)
+    const currentIds = [...list.querySelectorAll('.task-wrapper[data-task-id]')]
+      .map(w => parseInt(w.dataset.taskId));
+    const sortedIds  = sorted.map(t => t.id);
+    const orderChanged = currentIds.length !== sortedIds.length ||
+      sortedIds.some((id, i) => id !== currentIds[i]);
+
+    if (orderChanged) {
+      // Full rebuild — order changed (task added/removed/completed)
+      list.innerHTML = '';
+      sorted.forEach((task, i) => {
+        list.appendChild(_buildTaskWrapper(task, i, isTouch));
+      });
+    } else {
+      // Patch only — same tasks in same order, just update changed rows
+      sorted.forEach((task, i) => {
+        const w = existing.get(task.id);
+        if (!w) return;
+        // Update golden class
+        const wasGolden = w.classList.contains('golden-flash');
+        const isGolden  = _goldenIds.has(task.id);
+        if (isGolden && !wasGolden)  w.classList.add('golden-flash');
+        if (!isGolden && wasGolden)  w.classList.remove('golden-flash');
+        // Update task-item done/select state and border colour
+        const el = w.querySelector('.task-item');
+        if (el) {
+          const isSel = selectedIds.has(task.id);
+          const wasDone = el.classList.contains('done');
+          const colours = ['var(--blue)','var(--pink)','var(--teal)','var(--gold)','var(--violet)'];
+          el.classList.toggle('done', !!task.done);
+          el.classList.toggle('selecting', isSel);
+          el.style.borderLeftColor = task.done ? 'var(--green)' : colours[i % colours.length];
+          // Update check circle
+          const chk = el.querySelector('.task-check');
+          if (chk) chk.textContent = task.done ? '✓' : '';
+          // Update checkbox
+          const cb = el.querySelector('.task-cb');
+          if (cb) cb.checked = isSel;
+          // Update priority button
+          const pb = el.querySelector('.priority-btn');
+          if (pb) pb.dataset.p = task.priority || 0;
+          // Update xp-chip
+          const chip = el.querySelector('.xp-chip');
+          const chipTxt = task.priority ? (task.priority===1?'50 XP':task.priority===2?'20 XP':'10 XP') : null;
+          if (chip && chipTxt) { chip.textContent = chipTxt; chip.dataset.p = task.priority; }
+          else if (chip && !chipTxt) chip.remove();
+          // Update elapsed badge
+          const lap = laps.find(l => l.type !== 'pause' && l.taskText === task.text);
+          const existingBadge = el.querySelector('.task-elapsed');
+          if (task.done && lap) {
+            const badgeTxt = `⏱ ${fmtTime(lap.split, false)}`;
+            if (existingBadge) existingBadge.textContent = badgeTxt;
+            else {
+              const span = document.createElement('span');
+              span.className = 'task-elapsed';
+              span.textContent = badgeTxt;
+              el.insertBefore(span, el.querySelector('.btn-subtask-add'));
+            }
+          } else if (existingBadge && (!task.done || !lap)) {
+            existingBadge.remove();
+          }
+          // Update subtask mini-bar if needed
+          const subs = task.subtasks || [];
+          const subDone = subs.filter(s => s.done).length;
+          const fill = el.querySelector('.subtask-mini-fill');
+          if (fill && subs.length) fill.style.width = Math.round(subDone/subs.length*100) + '%';
+          const lbl = el.querySelector('.subtask-mini-label');
+          if (lbl) lbl.textContent = `${subDone}/${subs.length}`;
+          // If done state changed, re-wire drag events
+          if (wasDone !== !!task.done) {
+            el.draggable = !task.done && !isTouch;
+            if (!task.done && !isTouch) {
+              el.addEventListener('dragstart', onDragStart);
+              el.addEventListener('dragend',   onDragEnd);
+              el.addEventListener('dragover',  onDragOver);
+              el.addEventListener('drop',      onDrop);
+              el.addEventListener('dragleave', onDragLeave);
+            }
+          }
+        }
+        // Sync subtask rows — rebuild wrapper if count changed
+        const subs = task.subtasks || [];
+        const domSubs = w.querySelectorAll('.subtask-item').length;
+        if (domSubs !== subs.length) {
+          // Subtask added or removed — replace this wrapper in-place
+          const newW = _buildTaskWrapper(task, i, isTouch);
+          list.replaceChild(newW, w);
+          existing.set(task.id, newW); // update map so later iterations are correct
+        } else {
+          // Count matches — just patch done states
+          subs.forEach(sub => {
+            const subEl = w.querySelector(`.subtask-item[data-sub-id="${sub.id}"]`);
+            if (!subEl) return;
+            subEl.classList.toggle('done', !!sub.done);
+            const subChk = subEl.querySelector('.subtask-check');
+            if (subChk) subChk.textContent = sub.done ? '✓' : '';
+          });
+        }
+      });
+    }
+
     updateBulkBar();
+    renderNextTask();
     // saveState() is called explicitly at data-change sites, not here
   }
 
@@ -2066,8 +2904,23 @@
     const pct  = Math.round((weightedDone / total) * 100);
     const done = tasks.filter(t => t.done).length;
 
-    dom.barFill.style.width     = pct + '%';
-    dom.pctText.textContent      = pct + '%';
+    dom.barFill.style.width = pct + '%';
+    // Count-up using RAF — cancels previous run if called rapidly
+    const prevPct = parseInt(dom.pctText.textContent) || 0;
+    if (pct !== prevPct) {
+      if (window._pctRaf) cancelAnimationFrame(window._pctRaf);
+      const steps = Math.abs(pct - prevPct);
+      const step  = pct > prevPct ? 1 : -1;
+      const msPerStep = Math.min(400 / steps, 30);
+      let cur = prevPct, last = 0;
+      const tick = (ts) => {
+        if (!last) last = ts;
+        if (ts - last >= msPerStep) { cur += step; dom.pctText.textContent = cur + '%'; last = ts; }
+        if (cur !== pct) window._pctRaf = requestAnimationFrame(tick);
+        else window._pctRaf = null;
+      };
+      window._pctRaf = requestAnimationFrame(tick);
+    }
     dom.progressSub.textContent =
       `${done} of ${total} task${total !== 1 ? 's' : ''} complete`;
 
@@ -2082,7 +2935,7 @@
     }
 
     if (justCompleted && total > 0) {
-      done === total ? showFinalToast(total) : showCelebration(done, total);
+      done === total ? showFinalToast(total) : showCelebration(done, total, _lastCompletedText);
     }
   }
 
@@ -2113,41 +2966,331 @@
   };
 
   let celToastTimer = null;
+  // ── XP & Level system ──
+  // XP by priority: P1=50, P2=20, P3=10, none=10
+  // Level thresholds: cumulative XP needed
+  // L1→L2: 100, L2→L3: 200, L3→L4: 300, ... +100 each level
+  const XP_KEY = 'pt-xp-v1';
+  const XP_BY_PRIORITY = { 0: 10, 1: 50, 2: 20, 3: 10 };
 
-  function showCelebration(done, total) {
+  function getLevelThresholds(upToLevel) {
+    // Returns array of cumulative XP needed to REACH each level
+    // Index 0 = XP to reach level 1 (0), index 1 = XP to reach level 2 (100), etc.
+    const t = [0];
+    for (let i = 1; i <= upToLevel; i++) t.push(t[i-1] + i * 100);
+    return t;
+  }
+
+  function getLevelFromXp(totalXp) {
+    let level = 1;
+    const thresholds = getLevelThresholds(50);
+    for (let i = 1; i < thresholds.length; i++) {
+      if (totalXp >= thresholds[i]) level = i + 1;
+      else break;
+    }
+    return level;
+  }
+
+  function getXpProgress(totalXp) {
+    const level   = getLevelFromXp(totalXp);
+    const thresh  = getLevelThresholds(level + 1);
+    const curFloor  = thresh[level - 1]; // XP at start of current level
+    const nextCeil  = thresh[level];     // XP needed to reach next level
+    const inLevel   = totalXp - curFloor;
+    const needed    = nextCeil - curFloor;
+    return { level, inLevel, needed, pct: Math.round((inLevel / needed) * 100) };
+  }
+
+  function loadXp() {
+    try {
+      const raw = localStorage.getItem(XP_KEY);
+      return raw ? JSON.parse(raw).total || 0 : 0;
+    } catch(e) { return 0; }
+  }
+
+  function saveXp(total) {
+    try { localStorage.setItem(XP_KEY, JSON.stringify({ total })); } catch(e) {}
+  }
+
+  let _totalXp = loadXp();
+
+  // ── Reset modal ──────────────────────────────
+  function showResetConfirm() {
+    document.getElementById('resetConfirm').classList.add('active');
+  }
+  function hideResetConfirm() {
+    document.getElementById('resetConfirm').classList.remove('active');
+  }
+  function handleResetOverlay(e) {
+    if (e.target === document.getElementById('resetConfirm')) hideResetConfirm();
+  }
+  function confirmResetXp() {
+    hideResetConfirm();
+    _totalXp = 0;
+    saveXp(0);
+    updateLevelMeter(0);
+  }
+
+  // ── Daily quest ───────────────────────────────
+  const DAILY_KEY = 'pt-daily-v1';
+  const DAILY_GOAL = 5;
+
+  function loadDaily() {
+    try {
+      const raw = localStorage.getItem(DAILY_KEY);
+      if (!raw) return { date: '', count: 0, claimed: false };
+      return JSON.parse(raw);
+    } catch(e) { return { date: '', count: 0, claimed: false }; }
+  }
+  function saveDaily(d) {
+    try { localStorage.setItem(DAILY_KEY, JSON.stringify(d)); } catch(e) {}
+  }
+  function tickDaily() {
+    const today = new Date().toDateString();
+    let d = loadDaily();
+    if (d.date !== today) d = { date: today, count: 0, claimed: false };
+    if (d.claimed) return;
+    d.count = Math.min(d.count + 1, DAILY_GOAL);
+    saveDaily(d);
+    updateDailyQuest(d);
+    if (d.count >= DAILY_GOAL && !d.claimed) {
+      d.claimed = true; saveDaily(d);
+      // Bonus XP for completing daily quest
+      const bonus = 50;
+      const prevLevel = getLevelFromXp(_totalXp);
+      _totalXp += bonus; saveXp(_totalXp);
+      const newLevel = getLevelFromXp(_totalXp);
+      updateLevelMeter(bonus);
+      if (newLevel > prevLevel) setTimeout(() => showLevelUp(newLevel), 600);
+      showAchievement('🎯', 'Daily Quest Complete!', `+${bonus} bonus XP earned`, 'daily');
+    }
+  }
+  function updateDailyQuest(d) {
+    const el    = document.getElementById('dailyQuest');
+    const label = document.getElementById('dailyQuestLabel');
+    const fill  = document.getElementById('dailyQuestFill');
+    const bonus = document.getElementById('dailyQuestBonus');
+    if (!el) return;
+    el.style.display = '';
+    const today = new Date().toDateString();
+    const cur = (d && d.date === today) ? d.count : 0;
+    const claimed = d && d.date === today && d.claimed;
+    if (label) label.textContent = claimed ? 'Daily: Done! ✓' : `Daily: ${cur}/${DAILY_GOAL}`;
+    if (fill)  fill.style.width = (Math.min(cur, DAILY_GOAL) / DAILY_GOAL * 100) + '%';
+    if (bonus) bonus.textContent = claimed ? '✓' : '+50 XP';
+  }
+
+  // ── Achievements ──────────────────────────────
+  const ACH_KEY   = 'pt-ach-v1';
+  const ACHIEVEMENTS = {
+    first:    { icon:'🌱', name:'First Blood',        desc:'Complete your very first task' },
+    streak3:  { icon:'🔥', name:'On Fire',            desc:'3-task combo streak' },
+    streak5:  { icon:'⚡', name:'Unstoppable',        desc:'5-task combo streak' },
+    p1done:   { icon:'💎', name:'Priority Player',    desc:'Complete a high-priority task' },
+    session5: { icon:'🎯', name:'Focused Session',    desc:'Complete 5 tasks in one session' },
+    session10:{ icon:'🚀', name:'Productivity Beast', desc:'Complete 10 tasks in one session' },
+    lvl5:     { icon:'🏆', name:'Level 5',            desc:'Reached Level 5' },
+    lvl10:    { icon:'👑', name:'Level 10',           desc:'Reached Level 10' },
+    lvl20:    { icon:'💫', name:'Level 20',           desc:'Reached Level 20 — seriously impressive' },
+    lvl30:    { icon:'🌟', name:'Level 30',           desc:'Reached Level 30 — you are committed' },
+    lvl50:    { icon:'🔮', name:'Level 50',           desc:'Reached Level 50 — elite territory' },
+    lvl75:    { icon:'🧬', name:'Level 75',           desc:'Reached Level 75 — extraordinary' },
+    lvl100:   { icon:'🎖️',  name:'Level 100',          desc:'Level 100. You built this habit for real.' },
+    streak7d: { icon:'📅', name:'Week Warrior',       desc:'7-day completion streak' },
+    streak30d:{ icon:'🗓️', name:'Monthly Legend',     desc:'30-day completion streak' },
+  };
+  let _earnedAch = new Set((() => {
+    try { return JSON.parse(localStorage.getItem(ACH_KEY) || '[]'); } catch(e) { return []; }
+  })());
+
+  function checkAchievements(context) {
+    const { done, combo, priority, level, dayStreak } = context;
+    const candidates = [];
+    if (done === 1)     candidates.push('first');
+    if (combo === 3)    candidates.push('streak3');
+    if (combo === 5)    candidates.push('streak5');
+    if (priority === 1) candidates.push('p1done');
+    if (done === 5)     candidates.push('session5');
+    if (done === 10)    candidates.push('session10');
+    // Level milestones — trigger once when crossing each threshold
+    const lvlMilestones = [[5,'lvl5'],[10,'lvl10'],[20,'lvl20'],[30,'lvl30'],[50,'lvl50'],[75,'lvl75'],[100,'lvl100']];
+    lvlMilestones.forEach(([threshold, id]) => { if (level >= threshold) candidates.push(id); });
+    // Day streak milestones
+    if (dayStreak >= 7)  candidates.push('streak7d');
+    if (dayStreak >= 30) candidates.push('streak30d');
+
+    candidates.forEach(id => {
+      if (!_earnedAch.has(id) && ACHIEVEMENTS[id]) {
+        _earnedAch.add(id);
+        try { localStorage.setItem(ACH_KEY, JSON.stringify([..._earnedAch])); } catch(e) {}
+        const a = ACHIEVEMENTS[id];
+        setTimeout(() => showAchievement(a.icon, a.name, a.desc), 1400);
+      }
+    });
+  }
+
+  let _achTimer = null;
+  function showAchievement(icon, name, desc) {
+    const el = document.createElement('div');
+    el.className = 'achievement-toast';
+    el.innerHTML = `
+      <div class="ach-icon">${icon}</div>
+      <div class="ach-body">
+        <div class="ach-label">🏅 Achievement Unlocked</div>
+        <div class="ach-name">${name}</div>
+        <div class="ach-desc">${desc}</div>
+      </div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 450);
+    }, 4000);
+  }
+
+  // ── Screen shake ──────────────────────────────
+  function screenShake() {
+    document.body.classList.remove('shaking');
+    void document.body.offsetWidth;
+    document.body.classList.add('shaking');
+    document.body.addEventListener('animationend', () =>
+      document.body.classList.remove('shaking'), { once: true });
+  }
+
+  function getComboMultiplier(combo) {
+    // combo 1 = no bonus, 2 = 1.5x, 3 = 2x, 4 = 2.5x, 5+ = 3x
+    if (combo <= 1) return 1;
+    return Math.min(1 + (combo - 1) * 0.5, 3);
+  }
+
+  function awardXp(priority, combo) {
+    const base  = XP_BY_PRIORITY[priority || 0];
+    const mult  = getComboMultiplier(combo || 1);
+    const gain  = Math.round(base * mult);
+    const prevLevel = getLevelFromXp(_totalXp);
+    _totalXp += gain;
+    saveXp(_totalXp);
+    const newLevel = getLevelFromXp(_totalXp);
+    updateLevelMeter(gain);
+    if (newLevel > prevLevel) setTimeout(() => showLevelUp(newLevel), 600);
+    return { gain, base, mult };
+  }
+
+  function updateLevelMeter(gainedXp) {
+    const { level, inLevel, needed, pct } = getXpProgress(_totalXp);
+    const badge = document.getElementById('levelBadge');
+    const fill  = document.getElementById('levelXpFill');
+    const cur   = document.getElementById('levelXpCur');
+    const next  = document.getElementById('levelXpNext');
+    if (!badge) return;
+    badge.textContent = `LVL ${level}`;
+    if (fill)  fill.style.width = pct + '%';
+    if (cur)   cur.textContent  = `${_totalXp} XP${gainedXp ? ` (+${gainedXp})` : ''}`;
+    if (next)  next.textContent = `${needed - inLevel} XP to next`;
+  }
+
+  function showLevelUp(level) {
+    // Level badge pulse
+    const badge = document.getElementById('levelBadge');
+    if (badge) {
+      badge.classList.remove('leveling');
+      void badge.offsetWidth;
+      badge.classList.add('leveling');
+      badge.addEventListener('animationend', () => badge.classList.remove('leveling'), { once: true });
+    }
+    // Centre screen toast
+    const el = document.createElement('div');
+    el.className = 'levelup-toast';
+    el.innerHTML = `🏆 LEVEL UP!<span class="sub">You reached Level ${level}</span>`;
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+    // Extra confetti
+    setTimeout(() => fireConfetti(80), 200);
+  }
+
+  let _comboCount = 0, _comboTimer = null;
+  let _peakCombo = 0;       // highest combo this session
+  let _sessionP1Done = 0;   // P1 tasks completed this session
+
+  function showCelebration(done, total, taskText) {
     const cel = done <= celebrations.length
       ? celebrations[done - 1]
       : extraMsgs[(done - celebrations.length - 1) % extraMsgs.length];
 
-    // Remove any existing corner toast immediately
+    // Combo first (so multiplier is known before awarding XP)
+    _comboCount++;
+    if (_comboCount > _peakCombo) _peakCombo = _comboCount;
+    if (_comboTimer) clearTimeout(_comboTimer);
+    _comboTimer = setTimeout(() => { _comboCount = 0; }, 8000);
+    if (_comboCount >= 2) showComboBadge(_comboCount);
+
+    // XP — depends on priority AND active combo multiplier
+    const task = tasks.find(t => t.text === taskText) || tasks.find(t => t.done);
+    const priority = task ? (task.priority || 0) : 0;
+    const { gain: gained, base: baseXp, mult: xpMult } = awardXp(priority, _comboCount);
+    const { level: curLevel, inLevel, needed, pct: xpPct } = getXpProgress(_totalXp);
+    // Score popup + achievements (need XP to be known first)
+    const _taskForPop = tasks.find(t => t.text === taskText);
+    if (_taskForPop) celebrateWithXp(_taskForPop.id, gained, priority, done, _comboCount, curLevel);
+
+    // Remove any existing toast
     const existing = document.querySelector('.cel-toast');
-    if (existing) existing.remove();
+    if (existing) { existing.classList.add('hide'); setTimeout(() => existing.remove(), 280); }
     if (celToastTimer) clearTimeout(celToastTimer);
+
+    const safeTask = taskText
+      ? escapeHtml(taskText.length > 32 ? taskText.slice(0, 32) + '…' : taskText)
+      : null;
 
     const el = document.createElement('div');
     el.className = 'cel-toast';
     el.innerHTML = `
       <span class="ct-emoji">${cel.emoji}</span>
       <div class="ct-body">
-        <div class="ct-title">${done} of ${total} done</div>
+        <div class="ct-title">✓ Task complete</div>
+        ${safeTask ? `<div class="ct-task">📌 ${safeTask}</div>` : ''}
         <div class="ct-msg">${cel.msg}</div>
+        <div class="ct-xp-wrap">
+          <span class="ct-xp-label">+${gained} XP${xpMult > 1 ? ` <span style="color:var(--gold)">${xpMult}×</span>` : ''}</span>
+          <div class="ct-xp-track"><div class="ct-xp-fill"></div></div>
+          <span class="ct-xp-label">${_totalXp} XP</span>
+        </div>
       </div>
       <div class="ct-progress"></div>
     `;
     document.body.appendChild(el);
 
-    // Trigger show transition
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.classList.add('show');
+      // Animate XP bar fill in toast
+      const fill = el.querySelector('.ct-xp-fill');
+      if (fill) setTimeout(() => { fill.style.width = xpPct + '%'; }, 120);
+    }));
 
-
-    // Auto-dismiss after 3.8 s
     celToastTimer = setTimeout(() => {
       el.classList.add('hide');
       setTimeout(() => el.remove(), 300);
-    }, 3800);
+    }, 4200);
+  }
+
+  function showComboBadge(count) {
+    const existing = document.querySelector('.combo-badge');
+    if (existing) existing.remove();
+    const labels = ['', '', 'DOUBLE!', 'TRIPLE!', 'QUAD!', 'PENTA!'];
+    const label = count < labels.length ? labels[count] : `x${count} COMBO!`;
+    const el = document.createElement('div');
+    el.className = 'combo-badge';
+    el.textContent = label;
+    document.body.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('fade');
+      el.addEventListener('animationend', () => el.remove(), { once: true });
+    }, 1800);
   }
 
   function showFinalToast(total) {
+    bigFinalCelebration();
+    recordStreakDay();
     // Auto-stop the stopwatch
     if (swRunning) {
       swElapsed += Date.now() - swStartTime;
@@ -2165,14 +3308,27 @@
     dom.toastEmoji.textContent = finalToast.emoji;
     dom.toastTitle.textContent = finalToast.title;
     dom.toastMsg.textContent   = finalToast.msg;
+    // Compute session grade
+    const p1Total   = tasks.filter(t => (t.priority||0) === 1).length;
+    const avgSecs   = total > 0 ? (sessionMs / 1000) / total : 999;
+    let grade = 'C';
+    const hasAllP1  = p1Total === 0 || _sessionP1Done >= p1Total;
+    if (_peakCombo >= 3 && hasAllP1 && avgSecs < 300) grade = 'S';
+    else if (_peakCombo >= 2 && avgSecs < 600)        grade = 'A';
+    else if (total >= 3)                               grade = 'B';
+    const gradeLabels = { S:'Perfect',A:'Great',B:'Good',C:'Done' };
+
     const statsEl = dom.toastStats;
     statsEl.style.display = 'flex';
     statsEl.innerHTML = `
-      <div class="stat-pill"><span class="n">${total}</span><span class="l">Tasks done</span></div>
-      <div class="stat-pill"><span class="n">100%</span><span class="l">Complete</span></div>
-      <div class="stat-pill"><span class="n">${timeStr}</span><span class="l">Session</span></div>
+      <div class="grade-pill grade-${grade}" title="Session grade">${grade}</div>
+      <div class="stat-pill"><span class="n">${total}</span><span class="l">Tasks</span></div>
+      <div class="stat-pill"><span class="n">${gradeLabels[grade]}</span><span class="l">Rating</span></div>
+      <div class="stat-pill"><span class="n">${timeStr}</span><span class="l">Time</span></div>
     `;
     dom.dismissBtn.textContent = '🎉 Nailed it!';
+    // Reset session tracking
+    _peakCombo = 0; _sessionP1Done = 0;
     dom.celebration.classList.add('active');
   }
 
@@ -2229,40 +3385,31 @@
     "the best time\nwas earlier.\nthe next best\nis now.",
     "motion beats\nmeditation",
     "this is what\ngetting things done\nlooks like",
+    "the task doesn't\nknow you're tired.",
+    "small wins\nbuild big habits.",
+    "you just did\nthe hard part.",
+    "discipline is\ndoing it anyway.",
+    "another one.\nkeep stacking.",
+    "that was the one\nyou were avoiding.",
+    "nobody gave you that.\nyou built it.",
+    "output is\nthe only proof.",
+    "you are your actions,\nnot your intentions.",
+    "the you of tomorrow\nthanks you.",
+    "every win counts.\neven this one.",
+    "you just outworked\nan older version\nof yourself.",
+    "checked.\ndone.\nnext.",
+    "most people are\nstill thinking\nabout it.",
+    "one less thing\non the list.",
+    "you didn't wait\nfor motivation.",
+    "it's already done.\nlook at that.",
+    "this is the work.\nyou're doing it.",
+    "momentum doesn't\nbuild itself.",
+    "results are just\nconsistency\nmade visible.",
   ];
 
-  const motivEls = [$('motivMsg'), $('motivMsg2')];
-  let motivIdx = Math.floor(Math.random() * motivMessages.length);
-  let motivBusy = [false, false];
-
-  function showMotiv(slot) {
-    if (motivBusy[slot]) return;
-    if (document.hidden || reduceMotion) {
-      // Reschedule without showing — don't pile up while hidden
-      setTimeout(() => showMotiv(slot), 8000);
-      return;
-    }
-    motivBusy[slot] = true;
-    const el     = motivEls[slot];
-    const topPct = 12 + Math.random() * 68;
-    el.style.top = topPct + 'vh';
-    el.textContent = motivMessages[motivIdx % motivMessages.length];
-    motivIdx++;
-    el.classList.add('visible');
-    const hold = 5000 + Math.random() * 3000;
-    setTimeout(() => {
-      el.classList.remove('visible');
-      motivBusy[slot] = false;
-      const gap = 6000 + Math.random() * 7000;
-      setTimeout(() => showMotiv(slot), gap + 1600);
-    }, hold);
-  }
-
-  // Only run motivational messages on non-touch (desktop) screens
-  if (!window.matchMedia('(pointer: coarse)').matches && !reduceMotion) {
-    setTimeout(() => showMotiv(0), 3500);
-    setTimeout(() => showMotiv(1), 9000);
-  }
+  // motivMessages used by showTaskQuote (fires on task complete only)
+  let _quoteMotivIdx = Math.floor(Math.random() * motivMessages.length);
+  // Note: motivMsg / motivMsg2 DOM elements kept for layout, content set by showTaskQuote
 
 
 
@@ -2493,6 +3640,540 @@
   }
 
   /* ═══════════════════════════════════════════
+     CELEBRATIONS — fires only on task/subtask completion
+     0ms:   tick sound + score popup + pct pop + ring pulse + check flash
+     900ms: confetti burst + stars (5-10s) + quote (10s)
+     Final: big page flash + extra confetti shower
+  ═══════════════════════════════════════════ */
+
+  // ── Shooting stars (behind everything, z-index:0) ───
+  const starCanvas = document.getElementById('starCanvas');
+  const starCtx    = starCanvas.getContext('2d');
+  let starRaf = null, stars = [];
+  let _starBurstEnd = 0;
+
+  function resizeStarCanvas() {
+    starCanvas.width  = window.innerWidth;
+    starCanvas.height = window.innerHeight;
+  }
+  resizeStarCanvas();
+
+  function spawnStar() {
+    if (document.hidden) return;
+    const isBurst = Date.now() < _starBurstEnd;
+    if (stars.length >= (isBurst ? 5 : 0)) return; // 0 = no background stars
+    const fromTop = Math.random() < 0.65;
+    const x = fromTop ? Math.random() * starCanvas.width  : -10;
+    const y = fromTop ? -10 : Math.random() * starCanvas.height * 0.5;
+    const deg = 26 + Math.random() * 30;
+    const rad = deg * Math.PI / 180;
+    const spd = 8 + Math.random() * 8;
+    stars.push({ x, y,
+      vx: Math.cos(rad) * spd, vy: Math.sin(rad) * spd, spd,
+      len: 80 + Math.random() * 120,
+      alpha: 0, phase: 'in', life: 0,
+      maxLife: 20 + Math.random() * 14,
+      // Pre-compute gradient endpoints relative to velocity
+      // (recomputed each frame since position changes — but we cache spd/len)
+    });
+    if (!starRaf) starRaf = requestAnimationFrame(starTick);
+  }
+
+  // Stars ONLY during task-complete burst
+  function startStarBurst() {
+    const duration = 5000 + Math.random() * 5000; // 5-10s
+    _starBurstEnd = Date.now() + duration;
+    let elapsed = 0;
+    function spawnLoop() {
+      if (elapsed >= duration || document.hidden) return;
+      spawnStar();
+      const wait = 700 + Math.random() * 600;
+      elapsed += wait;
+      setTimeout(spawnLoop, wait);
+    }
+    spawnLoop();
+  }
+
+  function starTick() {
+    starRaf = null;
+    starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+    stars.forEach(s => {
+      s.x += s.vx; s.y += s.vy; s.life++;
+      if (s.phase === 'in')  { s.alpha = Math.min(1, s.alpha + 0.14); if (s.alpha >= 1) s.phase = 'hold'; }
+      if (s.phase === 'hold'){ if (s.life > s.maxLife) s.phase = 'out'; }
+      if (s.phase === 'out') { s.alpha = Math.max(0, s.alpha - 0.05); }
+      if (s.alpha <= 0) return;
+      // Gradient computed here — position changes each frame so we must recalc
+      const steps = s.len / s.spd;
+      const tx = s.x - s.vx * steps, ty = s.y - s.vy * steps;
+      const g = starCtx.createLinearGradient(tx, ty, s.x, s.y);
+      g.addColorStop(0,   'rgba(255,255,255,0)');
+      g.addColorStop(0.5, `rgba(210,230,255,${(s.alpha*0.55).toFixed(2)})`);
+      g.addColorStop(1,   `rgba(255,255,255,${s.alpha.toFixed(2)})`);
+      starCtx.save();
+      starCtx.globalAlpha = s.alpha;
+      starCtx.strokeStyle = g; starCtx.lineWidth = 2; starCtx.lineCap = 'round';
+      starCtx.beginPath(); starCtx.moveTo(tx, ty); starCtx.lineTo(s.x, s.y); starCtx.stroke();
+      starCtx.fillStyle = `rgba(255,255,255,${s.alpha.toFixed(2)})`;
+      starCtx.beginPath(); starCtx.arc(s.x, s.y, 2.2, 0, Math.PI * 2); starCtx.fill();
+      starCtx.restore();
+    });
+    stars = stars.filter(s => !(s.phase === 'out' && s.alpha <= 0));
+    if (stars.length > 0) starRaf = requestAnimationFrame(starTick);
+    else starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+  }
+
+  // ── Confetti ──────────────────────────────────
+  const confCanvas = document.getElementById('confCanvas');
+  const confCtx    = confCanvas.getContext('2d');
+  let confRaf = null, pieces = [];
+
+  function resizeConfCanvas() {
+    confCanvas.width  = window.innerWidth;
+    confCanvas.height = window.innerHeight;
+  }
+  resizeConfCanvas();
+
+  function fireConfetti(count, fromY) {
+    if (document.hidden) return;
+    const colors = ['#00c9a7','#3d8ef8','#7c4dff','#00d68f','#ffb800','#f0509e','#ff6b4a','#b060ff'];
+    const isMobile = window.innerWidth < 600;
+    const w = window.innerWidth;
+    const launchY = fromY !== undefined ? fromY : window.innerHeight * 0.1;
+    const launches = isMobile ? [w*0.35, w*0.65] : [w*0.25, w*0.5, w*0.75];
+    const perL = Math.ceil(count / launches.length);
+    launches.forEach((cx, li) => {
+      for (let i = 0; i < perL; i++) {
+        const isCircle = Math.random() < 0.3;
+        pieces.push({
+          x: cx + (Math.random()-0.5)*(isMobile?28:50),
+          y: launchY,
+          w: isMobile?4+Math.random()*5:5+Math.random()*7,
+          h: isMobile?3+Math.random()*4:4+Math.random()*5,
+          r: isCircle?(isMobile?3:4)+Math.random()*2:0,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          angle: Math.random()*Math.PI*2,
+          spin: (Math.random()-0.5)*0.25,
+          vx: (Math.random()-0.5)*(isMobile?4:6),
+          vy: -(isMobile?4:5)-Math.random()*5,
+          gravity: 0.17+Math.random()*0.06,
+          alpha: 1, delay: li*90, born: false,
+        });
+      }
+    });
+    if (!confRaf) confRaf = requestAnimationFrame(confTick);
+  }
+
+  function confTick() {
+    confRaf = null;
+    if (document.hidden) return;
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    pieces.forEach(p => {
+      if (!p.born) { p.delay -= 16; if (p.delay <= 0) p.born = true; return; }
+      p.x += p.vx; p.y += p.vy;
+      p.vy += p.gravity; p.vx *= 0.99; p.angle += p.spin;
+      if (p.y > confCanvas.height * 0.62) p.alpha -= 0.022;
+      confCtx.save();
+      confCtx.globalAlpha = Math.max(0, p.alpha);
+      confCtx.translate(p.x, p.y); confCtx.rotate(p.angle);
+      confCtx.fillStyle = p.color;
+      if (p.r > 0) { confCtx.beginPath(); confCtx.arc(0,0,p.r,0,Math.PI*2); confCtx.fill(); }
+      else { confCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      confCtx.restore();
+    });
+    pieces = pieces.filter(p => p.alpha > 0.03 || !p.born);
+    if (pieces.length > 0) confRaf = requestAnimationFrame(confTick);
+    else confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  }
+
+  // ── Motivational quote (10s alongside stars) ─
+  // _quoteIdx moved to _quoteMotivIdx above
+  let _quoteEl  = null, _quoteTimer = null;
+
+  function showTaskQuote() {
+    if (_quoteTimer) clearTimeout(_quoteTimer);
+    if (_quoteEl) {
+      _quoteEl.classList.remove('show');
+      const old = _quoteEl;
+      setTimeout(() => old.remove(), 2600);
+      _quoteEl = null;
+    }
+    const el = document.createElement('div');
+    el.className = 'task-quote';
+    el.textContent = motivMessages[_quoteMotivIdx % motivMessages.length];
+    _quoteMotivIdx++;
+    const isMobile = window.innerWidth < 600;
+    const onLeft = Math.random() < 0.5;
+    el.style.cssText = [
+      'position:fixed',
+      onLeft ? `left:${isMobile?10:24}px` : `right:${isMobile?10:24}px`,
+      `top:${(isMobile?12:20)+Math.random()*(isMobile?38:48)}vh`,
+      `text-align:${onLeft?'left':'right'}`,
+    ].join(';');
+    document.body.appendChild(el);
+    _quoteEl = el;
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+    _quoteTimer = setTimeout(() => {
+      el.classList.remove('show'); el.classList.add('hide');
+      setTimeout(() => { if (_quoteEl===el){el.remove();_quoteEl=null;} }, 2600);
+    }, 10000);
+  }
+
+  // ── Soft tick sound (Web Audio, 1 oscillator, <5ms) ──
+  function playTickSound() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc  = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.06);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.1);
+    } catch(e) {}
+  }
+
+  // ── +1 score popup from checkbox ─────────────
+  function showScorePop(taskId, xpGain, priority) {
+    const wrapper = dom.tasksList
+      ? dom.tasksList.querySelector(`.task-item[data-id="${taskId}"]`)
+      : null;
+    const check = wrapper ? wrapper.querySelector('.task-check') : null;
+    if (!check) return;
+    const rect = check.getBoundingClientRect();
+    const el   = document.createElement('div');
+    el.className = `score-pop p${priority || 0}`;
+    el.textContent = `+${xpGain || 10} XP`;
+    el.style.cssText = `left:${Math.max(0, rect.left - 8)}px;top:${rect.top}px;`;
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  }
+
+  // ── Progress bar ring pulse ───────────────────
+  function pulseProgressRing() {
+    const track = document.querySelector('.bar-track');
+    if (!track) return;
+    track.classList.remove('pulsing');
+    void track.offsetWidth;
+    track.classList.add('pulsing');
+    track.addEventListener('animationend', () => track.classList.remove('pulsing'), { once: true });
+  }
+
+  // ── Pct number pop ────────────────────────────
+  function popPct() {
+    if (!dom.pctText) return;
+    dom.pctText.classList.remove('popping');
+    void dom.pctText.offsetWidth;
+    dom.pctText.classList.add('popping');
+    dom.pctText.addEventListener('animationend', () => dom.pctText.classList.remove('popping'), { once: true });
+  }
+
+  // ── Golden row flash — persists via _goldenIds across re-renders ──
+  function goldenFlash(taskId) {
+    _goldenIds.add(taskId);
+    setTimeout(() => {
+      if (!dom.tasksList) return;
+      const el = dom.tasksList.querySelector(`.task-item[data-id="${taskId}"]`);
+      const w  = el ? el.closest('.task-wrapper') : null;
+      if (!w) return;
+      w.classList.remove('golden-fade');
+      w.classList.add('golden-flash');
+    }, 30);
+    setTimeout(() => {
+      _goldenIds.delete(taskId);
+      if (!dom.tasksList) return;
+      const el = dom.tasksList.querySelector(`.task-item[data-id="${taskId}"]`);
+      const w  = el ? el.closest('.task-wrapper') : null;
+      if (!w) return;
+      w.classList.remove('golden-flash');
+      void w.offsetWidth;
+      w.classList.add('golden-fade');
+      setTimeout(() => w.classList.remove('golden-fade'), 1400);
+    }, 3200);
+  }
+
+  // ── Particle spray from checkbox ─────────────
+  function sprayParticles(taskId) {
+    if (!dom.tasksList) return;
+    const te = dom.tasksList.querySelector('.task-item[data-id="' + taskId + '"]');
+    const ch = te ? te.querySelector('.task-check') : null;
+    if (!ch) return;
+    const r  = ch.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const colors = ['#00d68f','#3d8ef8','#7c4dff','#ffb800','#f0509e','#ff6b4a'];
+    for (let i = 0; i < 10; i++) {
+      const angle = (i / 10) * Math.PI * 2;
+      const dist  = 32 + Math.random() * 28;
+      const tx    = (Math.cos(angle) * dist).toFixed(1);
+      const ty    = (Math.sin(angle) * dist).toFixed(1);
+      const dur   = (0.55 + Math.random() * 0.25).toFixed(2);
+      const p     = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = 'left:' + (cx-3).toFixed(0) + 'px;top:' + (cy-3).toFixed(0) +
+        'px;background:' + colors[i % colors.length] +
+        ';--tx:' + tx + 'px;--ty:' + ty + 'px;--dur:' + dur + 's';
+      document.body.appendChild(p);
+      p.addEventListener('animationend', () => p.remove(), { once: true });
+    }
+  }
+
+  // ── Check circle flash ────────────────────────
+  function flashCheck(taskId) {
+    setTimeout(() => {
+      const el = dom.tasksList
+        ? dom.tasksList.querySelector(`.task-item[data-id="${taskId}"] .task-check`)
+        : null;
+      if (!el) return;
+      el.classList.remove('flashing');
+      void el.offsetWidth;
+      el.classList.add('flashing');
+      el.addEventListener('animationend', () => el.classList.remove('flashing'), { once: true });
+    }, 60);
+  }
+
+  // ── Big final celebration ─────────────────────
+  function bigFinalCelebration() {
+    // Flash a "100%" text in centre of screen
+    const splash = document.createElement('div');
+    splash.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1005;pointer-events:none';
+    const txt = document.createElement('div');
+    txt.style.cssText = 'font-family:Syne,sans-serif;font-size:5rem;font-weight:800;color:var(--gold);opacity:0;transform:scale(0.5);transition:all 0.4s cubic-bezier(.34,1.56,.64,1);text-shadow:0 0 60px rgba(255,184,0,0.6)';
+    txt.textContent = '100%';
+    splash.appendChild(txt);
+    document.body.appendChild(splash);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      txt.style.opacity = '1'; txt.style.transform = 'scale(1)';
+    }));
+    setTimeout(() => {
+      txt.style.opacity = '0'; txt.style.transform = 'scale(1.3)';
+      setTimeout(() => splash.remove(), 500);
+    }, 1400);
+    screenShake();
+    // Page gold flash
+    const flash = document.getElementById('finalFlash');
+    if (flash) {
+      flash.classList.remove('active');
+      void flash.offsetWidth;
+      flash.classList.add('active');
+      flash.addEventListener('animationend', () => flash.classList.remove('active'), { once: true });
+    }
+    // Massive confetti from top
+    fireConfetti(120, window.innerHeight * 0.05);
+    // Stars burst for max duration
+    _starBurstEnd = Date.now() + 8000;
+    startStarBurst();
+  }
+
+  // ── Master celebrate — every task/subtask done ──
+  // doGolden=false skips golden wash (used for partial subtask checks)
+  function celebrate(taskId, doGolden = true) {
+    // Get task for priority info
+    const task = tasks.find(t => t.id === taskId);
+    const priority = task ? (task.priority || 0) : 0;
+    if (priority === 1) _sessionP1Done++; // track P1 completions
+
+    // Instant feedback
+    playTickSound();
+    pulseProgressRing();
+    popPct();
+    // Edge glow flash
+    const eg = document.getElementById('edgeGlow');
+    if (eg) { eg.classList.remove('flash'); void eg.offsetWidth; eg.classList.add('flash');
+      eg.addEventListener('animationend', () => eg.classList.remove('flash'), { once: true }); }
+    if (taskId !== undefined) {
+      flashCheck(taskId);
+      if (doGolden) goldenFlash(taskId);
+      setTimeout(() => sprayParticles(taskId), 40);
+    }
+
+    // Tick daily quest
+    tickDaily();
+
+    // Main visuals 80ms later
+    setTimeout(() => {
+      fireConfetti(54);
+      setTimeout(() => {
+        startStarBurst();
+        showTaskQuote();
+      }, 400);
+    }, 80);
+  }
+
+  // Called from showCelebration after XP is known
+  function celebrateWithXp(taskId, xpGain, priority, done, combo, level) {
+    showScorePop(taskId, xpGain, priority);
+    const dayStreak = getStreakCount(loadStreakData());
+    checkAchievements({ done, combo, priority, level, dayStreak });
+  }
+
+  /* ═══════════════════════════════════════════
+     STREAK SYSTEM
+     Updated ONLY when 100% completion reached
+     No background timers — rendered on demand
+  ═══════════════════════════════════════════ */
+  const STREAK_STORE_KEY = 'pt-streak-v2';
+  const MONTHS = ['January','February','March','April','May','June',
+                  'July','August','September','October','November','December'];
+  const DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function loadStreakData() {
+    try {
+      const raw = localStorage.getItem(STREAK_STORE_KEY);
+      return raw ? JSON.parse(raw) : { history: [] };
+    } catch(e) { return { history: [] }; }
+  }
+
+  function saveStreakData(data) {
+    try { localStorage.setItem(STREAK_STORE_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  // Called only when 100% is reached
+  function recordStreakDay() {
+    const today = new Date().toDateString();
+    const data  = loadStreakData();
+    // Avoid double-counting same day
+    if (data.history.length > 0 && data.history[data.history.length - 1].date === today) return;
+    data.history.push({ date: today, done: true });
+    // Keep only last 365 days
+    if (data.history.length > 365) data.history = data.history.slice(-365);
+    saveStreakData(data);
+    renderStreak(data);
+  }
+
+  function getStreakCount(data) {
+    if (!data.history.length) return 0;
+    // Count consecutive days ending today or yesterday
+    const today = new Date(); today.setHours(0,0,0,0);
+    let streak = 0;
+    // Walk backwards through history
+    const sorted = [...data.history].sort((a,b) => new Date(b.date) - new Date(a.date));
+    let expected = new Date(today);
+    for (const entry of sorted) {
+      if (!entry.done) break;
+      const d = new Date(entry.date); d.setHours(0,0,0,0);
+      const diff = Math.round((expected - d) / 86400000);
+      if (diff === 0 || diff === 1) { streak++; expected = d; }
+      else break;
+    }
+    return streak;
+  }
+
+  function renderStreak(data) {
+    const dotsEl   = document.getElementById('streakDots');
+    const monthEl  = document.getElementById('streakMonth');
+    const countEl  = document.getElementById('streakCount');
+    if (!dotsEl) return;
+
+    const today = new Date(); today.setHours(0,0,0,0);
+    // Show the 7 days ending today
+    const days7 = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(today); d.setDate(today.getDate() - i);
+      days7.push(d);
+    }
+
+    // Month shown = month of the majority of the 7 days
+    const midDay = days7[3];
+    if (monthEl) monthEl.textContent = MONTHS[midDay.getMonth()];
+
+    // Build history lookup
+    const doneSet = new Set(data.history.filter(e => e.done).map(e => {
+      const d = new Date(e.date); d.setHours(0,0,0,0); return d.getTime();
+    }));
+
+    dotsEl.innerHTML = '';
+    days7.forEach(day => {
+      const isToday  = day.getTime() === today.getTime();
+      const isPast   = day < today;
+      const isDone   = doneSet.has(day.getTime());
+      const isMissed = isPast && !isDone;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'streak-dot-wrap';
+
+      const dot = document.createElement('div');
+      dot.className = 'streak-dot' +
+        (isDone   ? ' done'   : '') +
+        (isMissed ? ' missed' : '') +
+        (isToday  ? ' today'  : '');
+      dot.textContent = isDone ? '🔥' : isMissed ? '✕' : isToday ? '·' : '';
+
+      const label = document.createElement('div');
+      label.className = 'streak-dot-day' + (isToday ? ' today-label' : '');
+      label.textContent = String(day.getDate()).padStart(2, '0');
+
+      wrap.appendChild(dot);
+      wrap.appendChild(label);
+      dotsEl.appendChild(wrap);
+    });
+
+    const streak = getStreakCount(data);
+    if (countEl) countEl.textContent = streak;
+
+    return streak;
+  }
+
+  function initStreak() {
+    const data = loadStreakData();
+    renderStreak(data);
+    return getStreakCount(data);
+  }
+
+  /* ═══════════════════════════════════════════
+     NOTES + NEXT TASK SIDEBAR
+  ═══════════════════════════════════════════ */
+  const NOTES_KEY = 'pt-notes-v1';
+  let _notesTimer = null;
+
+  function loadNotes() {
+    try {
+      const raw = localStorage.getItem(NOTES_KEY);
+      const el  = document.getElementById('notesArea');
+      if (el && raw) { el.value = raw; updateNotesChars(raw.length); }
+    } catch(e) {}
+  }
+
+  function onNotesInput() {
+    const el = document.getElementById('notesArea');
+    if (!el) return;
+    updateNotesChars(el.value.length);
+    if (_notesTimer) clearTimeout(_notesTimer);
+    _notesTimer = setTimeout(() => {
+      try { localStorage.setItem(NOTES_KEY, el.value); } catch(e) {}
+      const sv = document.getElementById('notesSaved');
+      if (sv) { sv.classList.add('show'); setTimeout(() => sv.classList.remove('show'), 1800); }
+      _notesTimer = null;
+    }, 400);
+  }
+
+  function updateNotesChars(len) {
+    const el = document.getElementById('notesChars');
+    if (el) el.textContent = len + ' / 2000';
+  }
+
+  function renderNextTask() {
+    const panel = document.getElementById('nextTaskContent');
+    if (!panel) return;
+    const next = tasks.find(t => !t.done);
+    if (!next) {
+      panel.innerHTML = tasks.length > 0 && tasks.every(t => t.done)
+        ? '<div class="next-task-empty">🎉 Everything done!</div>'
+        : '<div class="next-task-empty">Add tasks to get started</div>';
+      return;
+    }
+    const p = next.priority || 0;
+    const badge = p ? '<span class="next-task-badge p' + p + '">' +
+      (p===1?'HIGH':p===2?'MED':'LOW') + '</span>' : '';
+    panel.innerHTML = '<div class="next-task-item">' +
+      '<div class="next-task-dot"></div>' +
+      '<div class="next-task-text">' + escapeHtml(next.text) + '</div>' +
+      badge + '</div>';
+  }
+
+  /* ═══════════════════════════════════════════
      HELPERS
   ═══════════════════════════════════════════ */
   // Pre-compiled escape map — faster than 4 chained replace() calls
@@ -2503,10 +4184,16 @@
   }
 
   let _resizeTimer = null;
-  window.addEventListener('resize', () => {
+  function handleResize() {
     if (_resizeTimer) clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(() => { _resizeTimer = null; }, 150);
-  });
+    _resizeTimer = setTimeout(() => {
+      resizeStarCanvas();
+      resizeConfCanvas();
+      _resizeTimer = null;
+    }, 150);
+  }
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('orientationchange', handleResize);
 
 
   /* ── Pause/resume background animations when tab visibility changes ── */
@@ -2519,6 +4206,9 @@
         cancelAnimationFrame(swRaf);
         swRaf = null;
       }
+      if (starRaf) { cancelAnimationFrame(starRaf); starRaf = null; stars = []; }
+      if (confRaf) { cancelAnimationFrame(confRaf); confRaf = null; pieces = []; }
+      if (confRaf) { cancelAnimationFrame(confRaf); confRaf = null; pieces = []; }
     } else {
       hasBeenVisible = true;
       document.body.classList.remove('page-hidden');
@@ -2532,6 +4222,12 @@
   // Initialise DOM cache then restore session
   initDom();
   loadState();
+  _totalXp = loadXp();
+  updateLevelMeter(0);
+  updateDailyQuest(loadDaily());
+  initStreak();
+  loadNotes();
+  renderNextTask();
 </script>
 
 <!-- Session Summary Modal -->
